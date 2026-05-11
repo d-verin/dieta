@@ -1,0 +1,3587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dieta Personalizada — Daniel</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --surface: #ede8df;
+  --card: #ffffff;
+  --border: #d8d2c8;
+  --accent: #c94f1a;
+  --accent2: #d4890a;
+  --accent3: #2a7a4b;
+  --text: #1a1814;
+  --muted: #8a8278;
+  --light: #f9f6f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--text);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  height: 52px;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+nav::-webkit-scrollbar { display: none; }
+
+.nav-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.2em;
+  color: var(--bg);
+  margin-right: 16px;
+  white-space: nowrap;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #6a6560;
+  padding: 6px 12px;
+  border-radius: 2px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover { color: var(--bg); background: rgba(255,255,255,0.08); }
+.nav-btn.active { color: var(--bg); background: var(--accent); }
+
+/* ─── PAGES ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 56px 28px 100px;
+}
+
+.page-hero { margin-bottom: 48px; }
+
+.tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 3px;
+  margin-bottom: 18px;
+}
+
+.page-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(44px, 7vw, 82px);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.page-title em {
+  color: var(--accent);
+  font-style: normal;
+  display: block;
+}
+
+.page-desc {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 620px;
+  line-height: 1.75;
+}
+
+.page-desc strong { color: var(--accent); font-weight: 500; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.block { margin-bottom: 44px; }
+
+.page-footer {
+  margin-top: 56px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ─── RESUMEN GRID ─── */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 22px 22px;
+  border-radius: 4px;
+}
+
+.summary-icon {
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+
+.summary-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.summary-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 34px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.summary-value em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.summary-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ─── MACRO CHIPS ─── */
+.macro-chip {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  padding: 3px 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.chip-kcal { background: rgba(26,24,20,0.08); }
+.chip-p { background: rgba(42,122,75,0.12); color: var(--accent3); }
+.chip-c { background: rgba(212,137,10,0.14); color: var(--accent2); }
+.chip-g { background: rgba(201,79,26,0.10); color: var(--accent); }
+
+/* ─── MACRO TABLE ─── */
+.macro-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.macro-table th {
+  background: var(--text);
+  color: var(--bg);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.macro-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.macro-table tr:last-child td { border-bottom: none; }
+
+.day-tag {
+  display: inline-block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  font-weight: 500;
+}
+
+.day-cf { background: rgba(201,79,26,0.15); color: var(--accent); }
+.day-run { background: rgba(212,137,10,0.18); color: var(--accent2); }
+.day-rest { background: rgba(42,122,75,0.15); color: var(--accent3); }
+
+/* ─── PLATO HARVARD ─── */
+.harvard-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 36px;
+  border-radius: 4px;
+}
+
+@media (max-width: 720px) {
+  .harvard-wrap { grid-template-columns: 1fr; padding: 24px; }
+}
+
+.plate-svg {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  display: block;
+}
+
+.harvard-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.harvard-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.harvard-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.dot-prot { background: var(--accent); }
+.dot-carb { background: var(--accent2); }
+.dot-veg { background: var(--accent3); }
+.dot-fat { background: #6a6560; }
+
+.harvard-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.harvard-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ─── MEAL CARDS ─── */
+.day-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.day-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.day-card-header {
+  background: var(--text);
+  color: var(--bg);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.day-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+}
+
+.day-type-badge {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.meals-list { padding: 8px 0; }
+
+.meal-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.meal-row:last-child { border-bottom: none; }
+
+.meal-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.meal-name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+
+.meal-note {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  margin-bottom: 6px;
+}
+
+.meal-macros { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.day-total {
+  background: var(--surface);
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border);
+}
+
+.day-total-label {
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.day-total-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  color: var(--text);
+}
+
+/* ─── ALERT BOXES ─── */
+.alert {
+  background: rgba(201,79,26,0.06);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 0 4px 4px 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.alert.green {
+  background: rgba(42,122,75,0.06);
+  border-left-color: var(--accent3);
+}
+
+.alert.amber {
+  background: rgba(212,137,10,0.08);
+  border-left-color: var(--accent2);
+}
+
+.alert strong { font-weight: 500; }
+
+/* ─── RULES LIST ─── */
+.rules-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.rule-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.rule-row:last-child { border-bottom: none; }
+
+.rule-n {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.rule-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.rule-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ─── SHOPPING LIST ─── */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.shop-category {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 4px;
+}
+
+.cat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cat-icon { font-size: 22px; }
+
+.cat-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--text);
+}
+
+.cat-budget {
+  margin-left: auto;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.shop-items { list-style: none; }
+
+.shop-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  cursor: pointer;
+  align-items: flex-start;
+  user-select: none;
+  transition: opacity 0.2s;
+}
+
+.shop-check {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.shop-item.checked .shop-check {
+  background: var(--accent3);
+  border-color: var(--accent3);
+}
+
+.shop-item.checked .shop-check::after {
+  content: '✓';
+  color: white;
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.shop-item.checked {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.shop-item-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.shop-item-qty {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.shop-budget-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.budget-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.budget-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.budget-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--text);
+}
+
+.budget-val.accent { color: var(--accent); }
+.budget-val.green { color: var(--accent3); }
+
+/* ─── RECIPE / PREP CARDS ─── */
+.prep-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.prep-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 4px;
+}
+
+.prep-time {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  background: rgba(201,79,26,0.1);
+  color: var(--accent);
+  padding: 3px 9px;
+  border-radius: 2px;
+  margin-bottom: 12px;
+}
+
+.prep-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.prep-list {
+  list-style: none;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.prep-list li {
+  padding: 6px 0 6px 18px;
+  position: relative;
+  line-height: 1.55;
+  border-bottom: 1px dashed var(--border);
+}
+
+.prep-list li:last-child { border-bottom: none; }
+
+.prep-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.prep-macros {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* ─── SNACK GRID ─── */
+.snack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.snack-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  border-radius: 4px;
+}
+
+.snack-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.snack-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.snack-meta {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+/* ─── ADJUSTMENT TABS ─── */
+.adjust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.adjust-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.adjust-header {
+  padding: 14px 20px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: white;
+}
+
+.adjust-header.red { background: var(--accent); }
+.adjust-header.amber { background: var(--accent2); }
+.adjust-header.green { background: var(--accent3); }
+.adjust-header.dark { background: var(--text); }
+
+.adjust-body { padding: 18px 20px; }
+
+.adjust-body p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.adjust-body p:last-child { margin-bottom: 0; }
+
+.adjust-body strong { color: var(--accent); font-weight: 500; }
+
+/* ─── DASHBOARD / REGISTRO ─── */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+@media (max-width: 720px) {
+  .dash-grid { grid-template-columns: 1fr; }
+}
+
+.dash-card {
+  background: var(--card);
+  padding: 20px;
+}
+
+.dash-card-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.dash-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.dash-input {
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--text);
+  width: 100px;
+  padding: 6px 10px;
+  letter-spacing: 0.05em;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.dash-input:focus { border-color: var(--accent); }
+
+.dash-unit {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dash-delta {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.dash-delta.good { color: var(--accent3); }
+.dash-delta.bad { color: var(--accent); }
+
+.dash-energy {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.energy-btn {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.energy-btn:hover { border-color: var(--accent2); color: var(--accent2); }
+.energy-btn.selected { background: var(--accent2); border-color: var(--accent2); color: white; }
+
+.dash-prot-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.dash-prot-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width 0.4s ease;
+}
+
+.dash-prot-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.dash-log-btn {
+  width: 100%;
+  margin-top: 20px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.15em;
+  padding: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dash-log-btn:hover { background: var(--accent); }
+
+.dash-history {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 0;
+  overflow: hidden;
+}
+
+.dash-history-header {
+  padding: 14px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dash-history-clear {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  cursor: pointer;
+  font-family: 'Instrument Sans', sans-serif;
+  transition: all 0.15s;
+}
+
+.dash-history-clear:hover { color: var(--accent); border-color: var(--accent); }
+
+.dash-table-wrap { overflow-x: auto; }
+
+.dash-log-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.dash-log-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  background: var(--light);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.dash-log-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dash-log-table tr:last-child td { border-bottom: none; }
+.dash-log-table tr:hover td { background: var(--light); }
+
+.dash-empty {
+  padding: 32px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dash-trend {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.trend-down { background: rgba(42,122,75,0.12); color: var(--accent3); }
+.trend-up { background: rgba(201,79,26,0.1); color: var(--accent); }
+.trend-eq { background: rgba(138,130,120,0.1); color: var(--muted); }
+
+/* Weekly Summary Cards */
+.week-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.week-summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  border-radius: 4px;
+}
+
+.week-summary-label {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.week-summary-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.week-summary-value.green { color: var(--accent3); }
+.week-summary-value.amber { color: var(--accent2); }
+.week-summary-value.red { color: var(--accent); }
+
+.week-summary-sub {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ─── PROTEIN GRID (Vegetal/Animal) ─── */
+.protein-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.protein-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.protein-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.protein-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.protein-badge {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: rgba(42,122,75,0.15);
+  color: var(--accent3);
+  white-space: nowrap;
+}
+
+.protein-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.protein-stat {
+  text-align: center;
+  padding: 6px 4px;
+  background: var(--bg);
+  border-radius: 2px;
+}
+
+.protein-stat-val {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  color: var(--text);
+  line-height: 1;
+}
+
+.protein-stat-lab {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.protein-uses {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 10px;
+}
+
+.protein-tip {
+  font-size: 11px;
+  background: rgba(212,137,10,0.08);
+  border-left: 2px solid var(--accent2);
+  padding: 8px 10px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.protein-tip strong { color: var(--accent2); font-weight: 500; }
+
+/* ─── OFFICE DAY ─── */
+.office-flow {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 4px;
+}
+
+.office-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+
+.office-row:last-child { border-bottom: none; }
+
+.office-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.office-action {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.office-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.office-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.office-tool-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 18px 20px;
+  border-radius: 4px;
+}
+
+.office-tool-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.office-tool-icon { font-size: 18px; }
+
+.office-tool-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ─── COFFEE BANNER ─── */
+.coffee-banner {
+  background: linear-gradient(135deg, var(--text) 0%, #2a2520 100%);
+  color: var(--bg);
+  padding: 28px 32px;
+  border-radius: 4px;
+  margin-bottom: 32px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+@media (max-width: 540px) {
+  .coffee-banner { grid-template-columns: 1fr; text-align: center; }
+}
+
+.coffee-icon { font-size: 48px; }
+
+.coffee-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.coffee-desc {
+  font-size: 13px;
+  color: rgba(245,240,232,0.7);
+  line-height: 1.65;
+}
+
+.coffee-desc strong { color: var(--accent2); font-weight: 500; }
+
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">DIETA · DANIEL</span>
+  <button class="nav-btn active" onclick="showPage('resumen', this)">Resumen</button>
+  <button class="nav-btn" onclick="showPage('plato', this)">Plato</button>
+  <button class="nav-btn" onclick="showPage('menu', this)">Menú 7 días</button>
+  <button class="nav-btn" onclick="showPage('oficina', this)">Oficina</button>
+  <button class="nav-btn" onclick="showPage('vegetal', this)">Vegetal</button>
+  <button class="nav-btn" onclick="showPage('snacks', this)">Snacks</button>
+  <button class="nav-btn" onclick="showPage('compra', this)">Compra</button>
+  <button class="nav-btn" onclick="showPage('prep', this)">Meal prep</button>
+  <button class="nav-btn" onclick="showPage('fuera', this)">Fuera</button>
+  <button class="nav-btn" onclick="showPage('registro', this)">Registro</button>
+  <button class="nav-btn" onclick="showPage('ajustes', this)">Ajustes</button>
+</nav>
+
+<!-- ══════════════════════════════════════
+     PAGE 1: RESUMEN
+══════════════════════════════════════ -->
+<div id="page-resumen" class="page active">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Plan nutricional · 2026</div>
+    <div class="page-title">Tu dieta<em>en una página</em></div>
+    <p class="page-desc">
+      <strong>2.200 kcal de media · 175g proteína · 230g carbos · 70g grasa.</strong>
+      Déficit moderado (~400–500 kcal sobre tu gasto) ciclando carbos según el día. Sin restricción extrema. Pensado para perder grasa <strong>preservando músculo y rendimiento</strong> en CrossFit y running.
+    </p>
+  </div>
+
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon">⚖️</div>
+      <div class="summary-label">Peso actual → objetivo</div>
+      <div class="summary-value">93 → <em>80</em></div>
+      <div class="summary-desc">Pérdida realista: 0,4–0,6 kg/semana. ETA 6–8 meses con margen. La cintura manda, no la báscula.</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">🔥</div>
+      <div class="summary-label">Kcal media · rango</div>
+      <div class="summary-value">2.050 — <em>2.350</em></div>
+      <div class="summary-desc">Déficit ~400–500 kcal sobre tu gasto estimado (~2.700 kcal/día). Suficiente para perder grasa sin tocar rendimiento.</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">🥩</div>
+      <div class="summary-label">Proteína diaria</div>
+      <div class="summary-value">175 <em>g</em></div>
+      <div class="summary-desc">~2,2 g/kg de peso objetivo. Repartida en 4 comidas de 35–50g. Es el número que <strong>no se negocia</strong>.</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">🌾</div>
+      <div class="summary-label">Carbos ciclados</div>
+      <div class="summary-value">180 — <em>260</em><span style="font-size:18px"> g</span></div>
+      <div class="summary-desc">Días CF: 260g. Días oficina/descanso: 180g. Sábado running: 230g. Los carbos son fuel, no enemigo.</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">🥑</div>
+      <div class="summary-label">Grasa estable</div>
+      <div class="summary-value">70 <em>g</em></div>
+      <div class="summary-desc">Casi toda de aguacate, AOVE, frutos secos y pescado azul. Suficiente para hormonas y saciedad.</div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon">👟</div>
+      <div class="summary-label">NEAT + entreno</div>
+      <div class="summary-value">10–15k<em> pasos</em></div>
+      <div class="summary-desc">5 sesiones/sem (3 CF + 2 run) + 1–2h de paseo perros/día. El movimiento es media batalla.</div>
+    </div>
+
+  </div>
+
+  <div class="block">
+    <div class="section-label">Por qué estos números (no es magia)</div>
+    <div class="rules-list">
+      <div class="rule-row">
+        <div class="rule-n">1</div>
+        <div>
+          <div class="rule-title">Proteína 175g · ~2,2 g/kg peso objetivo</div>
+          <div class="rule-desc">En déficit, la proteína protege la masa muscular. Para tu nivel de entrenamiento (CF + running) y tu objetivo de recomposición, este rango es el punto dulce. Bajar de 150g sería tirar piedras a tu propio tejado.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">2</div>
+        <div>
+          <div class="rule-title">Carbos ciclados · días duros = carbos altos</div>
+          <div class="rule-desc">Los días de CrossFit o running intenso necesitan glucógeno: 250–260g. Los días de oficina sin entreno bajan a 180g. La media (~230g) cuadra con la que pediste. <strong>Comes según lo que vas a entrenar.</strong></div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">3</div>
+        <div>
+          <div class="rule-title">Grasa 70g · ni más ni menos</div>
+          <div class="rule-desc">Suficiente para producción hormonal (testosterona, vit D, K2). Menos de 60g/día sostenido se nota en energía y libido. La fuente importa: aguacate, AOVE, pescado azul, frutos secos, huevo entero.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">4</div>
+        <div>
+          <div class="rule-title">Déficit moderado · ~400–500 kcal</div>
+          <div class="rule-desc">Tu gasto con CF + run + 1-2h paseos diarios + NEAT está en ~2.700 kcal/día. 2.200 de media te deja perdiendo grasa sin destrozar el rendimiento ni el sueño. Más déficit no es mejor: es más rebote.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">5</div>
+        <div>
+          <div class="rule-title">4 comidas + opcional snack · saciedad real</div>
+          <div class="rule-desc">Desayuno (35–40g P) · Almuerzo (45–55g P) · Pre-entreno (25–35g P) · Cena (40–50g P). Repartir proteína así sacia mucho más que concentrarla en una comida. Y te quita el hambre raro de las 17h.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Macros por día de la semana</div>
+    <table class="macro-table">
+      <thead>
+        <tr>
+          <th>Día</th>
+          <th>Tipo</th>
+          <th>Kcal</th>
+          <th>Prot</th>
+          <th>Carbos</th>
+          <th>Grasa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lunes</td>
+          <td><span class="day-tag day-cf">Oficina + CF</span></td>
+          <td><span class="macro-chip chip-kcal">2.350</span></td>
+          <td><span class="macro-chip chip-p">175g</span></td>
+          <td><span class="macro-chip chip-c">260g</span></td>
+          <td><span class="macro-chip chip-g">70g</span></td>
+        </tr>
+        <tr>
+          <td>Martes</td>
+          <td><span class="day-tag day-cf">Oficina + CF</span></td>
+          <td><span class="macro-chip chip-kcal">2.350</span></td>
+          <td><span class="macro-chip chip-p">175g</span></td>
+          <td><span class="macro-chip chip-c">260g</span></td>
+          <td><span class="macro-chip chip-g">70g</span></td>
+        </tr>
+        <tr>
+          <td>Miércoles</td>
+          <td><span class="day-tag day-run">Oficina + Run Z2</span></td>
+          <td><span class="macro-chip chip-kcal">2.200</span></td>
+          <td><span class="macro-chip chip-p">175g</span></td>
+          <td><span class="macro-chip chip-c">220g</span></td>
+          <td><span class="macro-chip chip-g">72g</span></td>
+        </tr>
+        <tr>
+          <td>Jueves</td>
+          <td><span class="day-tag day-cf">Teletrabajo + CF</span></td>
+          <td><span class="macro-chip chip-kcal">2.350</span></td>
+          <td><span class="macro-chip chip-p">175g</span></td>
+          <td><span class="macro-chip chip-c">260g</span></td>
+          <td><span class="macro-chip chip-g">70g</span></td>
+        </tr>
+        <tr>
+          <td>Viernes</td>
+          <td><span class="day-tag day-run">Teletrabajo + Run intervals</span></td>
+          <td><span class="macro-chip chip-kcal">2.250</span></td>
+          <td><span class="macro-chip chip-p">175g</span></td>
+          <td><span class="macro-chip chip-c">235g</span></td>
+          <td><span class="macro-chip chip-g">70g</span></td>
+        </tr>
+        <tr>
+          <td>Sábado</td>
+          <td><span class="day-tag day-run">Run largo</span></td>
+          <td><span class="macro-chip chip-kcal">2.300</span></td>
+          <td><span class="macro-chip chip-p">175g</span></td>
+          <td><span class="macro-chip chip-c">250g</span></td>
+          <td><span class="macro-chip chip-g">70g</span></td>
+        </tr>
+        <tr>
+          <td>Domingo</td>
+          <td><span class="day-tag day-rest">Descanso</span></td>
+          <td><span class="macro-chip chip-kcal">2.050</span></td>
+          <td><span class="macro-chip chip-p">170g</span></td>
+          <td><span class="macro-chip chip-c">180g</span></td>
+          <td><span class="macro-chip chip-g">75g</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="margin-top:14px; font-size:12.5px; color:var(--muted); line-height:1.6;">
+      Media semanal: <strong style="color:var(--text)">~2.260 kcal/día · 174g P · 235g C · 71g G</strong>. Encaja con tus targets. Si Cal AI te marca ±100 kcal de variación diaria, no pasa nada — lo que importa es la media de la semana.
+    </p>
+  </div>
+
+  <div class="coffee-banner">
+    <div class="coffee-icon">☕</div>
+    <div>
+      <div class="coffee-title">Café 400mg/día — sin tocarlo, pero con orden</div>
+      <div class="coffee-desc">
+        Lo mantienes. Pero <strong>corte a las 14:00</strong> sí o sí — la vida media de la cafeína son 5–6h, y todo lo que tomes después te roba sueño profundo aunque no lo notes. <strong>Sin azúcar ni siropes</strong>: café solo, con leche desnatada o bebida vegetal sin azúcar. Una de las 4 tomas idealmente <strong>justo antes del WOD</strong> (30 min antes) — efecto pre-entreno gratis.
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Resumen · plan nutricional 2026</span>
+    <span>Revisión cada 2–4 semanas</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 2: PLATO HARVARD
+══════════════════════════════════════ -->
+<div id="page-plato" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Estructura · Honest Greens / Harvard</div>
+    <div class="page-title">El plato<em>que se repite</em></div>
+    <p class="page-desc">
+      Una vez que dominas esta plantilla, montar cualquier comida sana en 10 min es trivial. Rotas la proteína, el carbo y la verdura. La estructura no cambia.
+    </p>
+  </div>
+
+  <div class="block">
+    <div class="harvard-wrap">
+      <svg class="plate-svg" viewBox="0 0 200 200">
+        <!-- Plato base -->
+        <circle cx="100" cy="100" r="92" fill="#fff" stroke="#d8d2c8" stroke-width="2"/>
+        <!-- Verduras 50% -->
+        <path d="M 100 100 L 100 8 A 92 92 0 0 0 100 192 Z" fill="rgba(42,122,75,0.18)"/>
+        <!-- Proteína 25% -->
+        <path d="M 100 100 L 100 8 A 92 92 0 0 1 192 100 Z" fill="rgba(201,79,26,0.20)"/>
+        <!-- Carbos 25% -->
+        <path d="M 100 100 L 192 100 A 92 92 0 0 1 100 192 Z" fill="rgba(212,137,10,0.22)"/>
+        <!-- Labels -->
+        <text x="55" y="100" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="#2a7a4b" letter-spacing="0.5">VERDURA</text>
+        <text x="55" y="113" text-anchor="middle" font-family="Bebas Neue" font-size="14" fill="#2a7a4b">50%</text>
+        <text x="140" y="58" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="#c94f1a" letter-spacing="0.5">PROTEÍNA</text>
+        <text x="140" y="72" text-anchor="middle" font-family="Bebas Neue" font-size="14" fill="#c94f1a">25%</text>
+        <text x="140" y="140" text-anchor="middle" font-family="Bebas Neue" font-size="11" fill="#d4890a" letter-spacing="0.5">CARBOS</text>
+        <text x="140" y="154" text-anchor="middle" font-family="Bebas Neue" font-size="14" fill="#d4890a">25%</text>
+        <!-- Dividers -->
+        <line x1="100" y1="8" x2="100" y2="192" stroke="#fff" stroke-width="2"/>
+        <line x1="100" y1="100" x2="192" y2="100" stroke="#fff" stroke-width="2"/>
+        <!-- AOVE -->
+        <circle cx="100" cy="100" r="14" fill="rgba(106,101,96,0.25)" stroke="#fff" stroke-width="1.5"/>
+        <text x="100" y="103" text-anchor="middle" font-family="Bebas Neue" font-size="8" fill="#1a1814">AOVE</text>
+      </svg>
+
+      <ul class="harvard-list">
+        <li class="harvard-row">
+          <div class="harvard-dot dot-veg"></div>
+          <div>
+            <div class="harvard-title">50% Verdura · ~200–300g</div>
+            <div class="harvard-desc">Hojas verdes, brócoli, calabacín, pimiento, espárragos, espinacas, tomate. Cocinada, cruda o mitad y mitad. Volumen y micronutrientes — saciedad real sin apenas calorías.</div>
+          </div>
+        </li>
+        <li class="harvard-row">
+          <div class="harvard-dot dot-prot"></div>
+          <div>
+            <div class="harvard-title">25% Proteína · 150–200g cocinada</div>
+            <div class="harvard-desc">Pollo, pavo, ternera magra, lomo, salmón, merluza, atún, huevos, gambas. Punto fijo de cada comida. 35–50g de proteína por plato.</div>
+          </div>
+        </li>
+        <li class="harvard-row">
+          <div class="harvard-dot dot-carb"></div>
+          <div>
+            <div class="harvard-title">25% Carbo · 60–100g cocido (40–80g seco)</div>
+            <div class="harvard-desc">Arroz basmati, arroz integral, quinoa, patata, boniato, pasta integral, legumbres, pan integral. Ajustas la ración según el día: WOD = más, descanso = menos.</div>
+          </div>
+        </li>
+        <li class="harvard-row">
+          <div class="harvard-dot dot-fat"></div>
+          <div>
+            <div class="harvard-title">+ Grasa · 1 cucharada AOVE o 1/2 aguacate</div>
+            <div class="harvard-desc">AOVE para aliñar o cocinar, aguacate, frutos secos picados, semillas, queso fresco, tahini. Saboriza y sacia sin descontrolar el plato.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Las 6 combinaciones que cubren toda la semana</div>
+    <table class="macro-table">
+      <thead>
+        <tr>
+          <th>Proteína</th>
+          <th>Carbo</th>
+          <th>Verdura</th>
+          <th>Grasa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pollo plancha 200g</td>
+          <td>Arroz basmati 80g (seco)</td>
+          <td>Ensalada hojas + tomate + pepino</td>
+          <td>1 cda AOVE + vinagreta limón</td>
+        </tr>
+        <tr>
+          <td>Salmón al horno 180g</td>
+          <td>Boniato asado 200g</td>
+          <td>Brócoli + calabacín salteados</td>
+          <td>1 cda AOVE + ajo</td>
+        </tr>
+        <tr>
+          <td>Ternera magra 180g</td>
+          <td>Patata cocida 250g</td>
+          <td>Pimientos asados + espárragos</td>
+          <td>1 cda AOVE</td>
+        </tr>
+        <tr>
+          <td>Atún en aceite escurrido 2 latas + 1 huevo</td>
+          <td>Quinoa 60g (seco)</td>
+          <td>Hojas + zanahoria + remolacha + garbanzos</td>
+          <td>1/2 aguacate + tahini-limón</td>
+        </tr>
+        <tr>
+          <td>Pavo plancha 200g</td>
+          <td>Lentejas cocidas 200g</td>
+          <td>Espinacas salteadas + tomate cherry</td>
+          <td>1 cda AOVE + jengibre</td>
+        </tr>
+        <tr>
+          <td>Gambas o merluza 200g</td>
+          <td>Arroz integral 80g (seco)</td>
+          <td>Wok verduras (brócoli, bok choy, zanahoria)</td>
+          <td>1 cda aceite sésamo + soja</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert green">
+    <strong>La regla mental:</strong> antes de coger el tupper o el plato, mira si tiene los <strong>4 elementos visibles</strong>: una pieza de proteína identificable, un carbo, mucha verdura, y un toque de grasa. Si falta uno, lo añades. Si te sobra carbo o grasa, recortas. Así no necesitas pesar nada en oficina.
+  </div>
+
+  <div class="page-footer">
+    <span>Plato base · plantilla rotable</span>
+    <span>Misma estructura, ingredientes cambiantes</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 3: MENÚ 7 DÍAS
+══════════════════════════════════════ -->
+<div id="page-menu" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">7 días · estilo Honest Greens</div>
+    <div class="page-title">Menú<em>semana tipo</em></div>
+    <p class="page-desc">
+      Una semana completa con macros por comida y alternativas. Cada día respeta el ciclado (CF = más carbos · descanso = menos). El desayuno está pensado para después del paseo con los perros.
+    </p>
+  </div>
+
+  <div class="day-cards">
+
+    <!-- LUNES -->
+    <div class="day-card">
+      <div class="day-card-header">
+        <div class="day-name">Lunes</div>
+        <span class="day-type-badge day-cf">Oficina + CrossFit</span>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row">
+          <div class="meal-time">08:30</div>
+          <div>
+            <div class="meal-name">Bowl avena proteico</div>
+            <div class="meal-note">80g avena + 1 scoop proteína + 1 plátano + 15g mantequilla cacahuete + canela. Con bebida vegetal. <strong>Alternativa:</strong> 3 huevos revueltos + 2 tostadas + queso fresco.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">580 kcal</span><span class="macro-chip chip-p">42g P</span><span class="macro-chip chip-c">75g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">13:30</div>
+          <div>
+            <div class="meal-name">Bowl Harvard · pollo + arroz</div>
+            <div class="meal-note">200g pollo plancha + 80g arroz basmati seco + ensalada hojas, tomate, pepino, zanahoria + 1 cda AOVE + vinagreta limón. <strong>Alt:</strong> mismo bowl con salmón o ternera.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">680 kcal</span><span class="macro-chip chip-p">55g P</span><span class="macro-chip chip-c">75g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">17:00</div>
+          <div>
+            <div class="meal-name">Pre-WOD · tostadas + atún</div>
+            <div class="meal-note">2 tostadas pan integral + 1 lata atún natural + 1/2 aguacate. <strong>Alt:</strong> 3 tortitas arroz + 30g pavo + queso fresco + miel. Café 30 min antes del box.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">420 kcal</span><span class="macro-chip chip-p">32g P</span><span class="macro-chip chip-c">40g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">20:30</div>
+          <div>
+            <div class="meal-name">Post-WOD · salmón + boniato</div>
+            <div class="meal-note">180g salmón horno + 200g boniato + brócoli y calabacín salteados con ajo + 1 cda AOVE. <strong>Alt:</strong> merluza + patata + espárragos.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">580 kcal</span><span class="macro-chip chip-p">46g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-total">
+        <div><div class="day-total-label">Total</div><div class="day-total-val">~2.260 kcal</div></div>
+        <div style="text-align:right"><div class="day-total-label">Proteína</div><div class="day-total-val">175g</div></div>
+      </div>
+    </div>
+
+    <!-- MARTES -->
+    <div class="day-card">
+      <div class="day-card-header">
+        <div class="day-name">Martes</div>
+        <span class="day-type-badge day-cf">Oficina + CrossFit</span>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row">
+          <div class="meal-time">08:30</div>
+          <div>
+            <div class="meal-name">Tostadas + huevos + aguacate</div>
+            <div class="meal-note">3 huevos revueltos + 2 tostadas pan integral + 1/2 aguacate + tomate. <strong>Alt:</strong> bowl avena del lunes.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">540 kcal</span><span class="macro-chip chip-p">35g P</span><span class="macro-chip chip-c">50g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">13:30</div>
+          <div>
+            <div class="meal-name">Bowl ternera + quinoa</div>
+            <div class="meal-note">180g ternera salteada + 60g quinoa seca + verduras asadas (pimiento, calabacín, cebolla) + 1/2 aguacate + tahini. <strong>Alt:</strong> mismo bowl con pavo.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">700 kcal</span><span class="macro-chip chip-p">55g P</span><span class="macro-chip chip-c">75g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">17:00</div>
+          <div>
+            <div class="meal-name">Pre-WOD · yogur + plátano</div>
+            <div class="meal-note">200g yogur Skyr o Arla Pro + 1 plátano + 30g granola. <strong>Alt:</strong> batido whey + plátano + 2 dátiles.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">380 kcal</span><span class="macro-chip chip-p">28g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">20:30</div>
+          <div>
+            <div class="meal-name">Post-WOD · merluza + patata</div>
+            <div class="meal-note">200g merluza horno con limón + 250g patata cocida + judías verdes salteadas + AOVE. <strong>Alt:</strong> salmón + arroz.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">560 kcal</span><span class="macro-chip chip-p">48g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-total">
+        <div><div class="day-total-label">Total</div><div class="day-total-val">~2.180 kcal</div></div>
+        <div style="text-align:right"><div class="day-total-label">Proteína</div><div class="day-total-val">166g</div></div>
+      </div>
+    </div>
+
+    <!-- MIÉRCOLES -->
+    <div class="day-card">
+      <div class="day-card-header">
+        <div class="day-name">Miércoles</div>
+        <span class="day-type-badge day-run">Oficina + Running Z2</span>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row">
+          <div class="meal-time">08:30</div>
+          <div>
+            <div class="meal-name">Yogur + avena + frutos rojos</div>
+            <div class="meal-note">200g yogur Skyr + 40g avena cruda + 100g frutos rojos + 15g almendras + canela. <strong>Alt:</strong> tortilla francesa 3 huevos + 1 tostada + aguacate.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">450 kcal</span><span class="macro-chip chip-p">35g P</span><span class="macro-chip chip-c">45g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">13:30</div>
+          <div>
+            <div class="meal-name">Ensalada Harvard · atún + lentejas</div>
+            <div class="meal-note">2 latas atún natural + 200g lentejas cocidas + hojas verdes + tomate + zanahoria + 1 huevo cocido + 1/2 aguacate + AOVE limón. <strong>Alt:</strong> bowl pollo + quinoa.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">650 kcal</span><span class="macro-chip chip-p">55g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">17:30</div>
+          <div>
+            <div class="meal-name">Pre-running · plátano + miel</div>
+            <div class="meal-note">1 plátano + 2 tortitas arroz + 1 cda miel. Carbo rápido sin grasa antes de correr. <strong>Alt:</strong> 2 dátiles + 1 yogur líquido.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">240 kcal</span><span class="macro-chip chip-p">6g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">20:30</div>
+          <div>
+            <div class="meal-name">Pollo asado + boniato + verduras</div>
+            <div class="meal-note">200g pollo + 200g boniato + pimientos y calabacín al horno + AOVE. <strong>Alt:</strong> pavo plancha + arroz + ensalada.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">600 kcal</span><span class="macro-chip chip-p">52g P</span><span class="macro-chip chip-c">60g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">22:00</div>
+          <div>
+            <div class="meal-name">Snack opcional · queso fresco + nueces</div>
+            <div class="meal-note">Solo si tienes hambre real antes de dormir. 100g queso fresco batido + 10g nueces.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">170 kcal</span><span class="macro-chip chip-p">15g P</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-total">
+        <div><div class="day-total-label">Total</div><div class="day-total-val">~2.110 kcal</div></div>
+        <div style="text-align:right"><div class="day-total-label">Proteína</div><div class="day-total-val">163g</div></div>
+      </div>
+    </div>
+
+    <!-- JUEVES -->
+    <div class="day-card">
+      <div class="day-card-header">
+        <div class="day-name">Jueves</div>
+        <span class="day-type-badge day-cf">Teletrabajo + CrossFit</span>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row">
+          <div class="meal-time">08:30</div>
+          <div>
+            <div class="meal-name">Bowl avena proteico (versión chocolate)</div>
+            <div class="meal-note">80g avena + 1 scoop proteína chocolate + 1 plátano + 10g cacao puro + 10g almendras. <strong>Alt:</strong> tostadas + jamón ibérico + tomate + huevo.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">560 kcal</span><span class="macro-chip chip-p">42g P</span><span class="macro-chip chip-c">70g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">13:30</div>
+          <div>
+            <div class="meal-name">Wok pavo + arroz integral</div>
+            <div class="meal-note">200g pavo en tiras + 80g arroz integral seco + brócoli, bok choy, zanahoria salteados + salsa soja + sésamo. <strong>Alt:</strong> wok pollo o gambas.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">680 kcal</span><span class="macro-chip chip-p">55g P</span><span class="macro-chip chip-c">80g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">17:00</div>
+          <div>
+            <div class="meal-name">Pre-WOD · tortitas + crema cacahuete + dátiles</div>
+            <div class="meal-note">3 tortitas arroz + 1 cda crema cacahuete + 2 dátiles + scoop proteína con agua. <strong>Alt:</strong> tostadas atún del lunes.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">400 kcal</span><span class="macro-chip chip-p">28g P</span><span class="macro-chip chip-c">45g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">20:30</div>
+          <div>
+            <div class="meal-name">Post-WOD · solomillo cerdo + patata</div>
+            <div class="meal-note">180g solomillo ibérico + 250g patata al horno + ensalada hojas + AOVE. <strong>Alt:</strong> ternera + arroz + verduras.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">580 kcal</span><span class="macro-chip chip-p">50g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-total">
+        <div><div class="day-total-label">Total</div><div class="day-total-val">~2.220 kcal</div></div>
+        <div style="text-align:right"><div class="day-total-label">Proteína</div><div class="day-total-val">175g</div></div>
+      </div>
+    </div>
+
+    <!-- VIERNES -->
+    <div class="day-card">
+      <div class="day-card-header">
+        <div class="day-name">Viernes</div>
+        <span class="day-type-badge day-run">Teletrabajo + Run intervalos</span>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row">
+          <div class="meal-time">08:30</div>
+          <div>
+            <div class="meal-name">Tostadas + salmón ahumado + huevo</div>
+            <div class="meal-note">2 tostadas centeno + 60g salmón ahumado + 2 huevos pochados + tomate + limón. <strong>Alt:</strong> bowl avena.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">520 kcal</span><span class="macro-chip chip-p">38g P</span><span class="macro-chip chip-c">40g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">13:30</div>
+          <div>
+            <div class="meal-name">Ensalada Harvard · pollo + garbanzos</div>
+            <div class="meal-note">200g pollo plancha + 150g garbanzos cocidos + hojas + tomate + remolacha + 1/2 aguacate + vinagreta tahini-limón. <strong>Alt:</strong> bowl atún + lentejas.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">660 kcal</span><span class="macro-chip chip-p">58g P</span><span class="macro-chip chip-c">65g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">17:00</div>
+          <div>
+            <div class="meal-name">Pre-running · plátano + dátiles + sal</div>
+            <div class="meal-note">1 plátano grande + 2 dátiles + pizca sal + 200ml agua. Carbo rápido para intervalos. Sin grasa cerca del entreno. <strong>Alt:</strong> gel 226ERS si es serie dura.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">220 kcal</span><span class="macro-chip chip-p">3g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">20:30</div>
+          <div>
+            <div class="meal-name">Post-run · salmón + arroz + brócoli</div>
+            <div class="meal-note">180g salmón + 80g arroz basmati seco + brócoli al vapor + AOVE + limón. Recarga glucógeno y omega-3. <strong>Alt:</strong> merluza + patata.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">620 kcal</span><span class="macro-chip chip-p">46g P</span><span class="macro-chip chip-c">75g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">Snack</div>
+          <div>
+            <div class="meal-name">Yogur Skyr + miel + nueces</div>
+            <div class="meal-note">200g Skyr + 1 cdta miel + 10g nueces. Si te queda hambre o tienes plan social.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">230 kcal</span><span class="macro-chip chip-p">25g P</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-total">
+        <div><div class="day-total-label">Total</div><div class="day-total-val">~2.250 kcal</div></div>
+        <div style="text-align:right"><div class="day-total-label">Proteína</div><div class="day-total-val">170g</div></div>
+      </div>
+    </div>
+
+    <!-- SÁBADO -->
+    <div class="day-card">
+      <div class="day-card-header">
+        <div class="day-name">Sábado</div>
+        <span class="day-type-badge day-run">Running largo</span>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row">
+          <div class="meal-time">08:00</div>
+          <div>
+            <div class="meal-name">Pre-running · tostada + miel + plátano</div>
+            <div class="meal-note">1 tostada pan integral + 1 cda miel + 1 plátano + café. 60–90 min antes de correr. Sin grasa.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">320 kcal</span><span class="macro-chip chip-p">8g P</span><span class="macro-chip chip-c">70g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">10:00</div>
+          <div>
+            <div class="meal-name">Post-running · bowl avena recovery</div>
+            <div class="meal-note">80g avena + 1 scoop proteína + 1 plátano + 20g crema cacahuete + frutos rojos + canela. La comida más importante del día — recarga glucógeno + proteína a las puertas anabólicas abiertas.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">650 kcal</span><span class="macro-chip chip-p">45g P</span><span class="macro-chip chip-c">85g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">14:00</div>
+          <div>
+            <div class="meal-name">Comida flex · lo que apetezca con estructura</div>
+            <div class="meal-note">Bowl tipo Honest Greens o poke restaurante: proteína (200g) + base (arroz/quinoa 80g seco) + verduras + grasa. <strong>Alt:</strong> pizza casera masa integral con verduras y jamón ibérico.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">650 kcal</span><span class="macro-chip chip-p">50g P</span><span class="macro-chip chip-c">65g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">20:30</div>
+          <div>
+            <div class="meal-name">Cena ligera · ensalada completa</div>
+            <div class="meal-note">2 latas atún o 180g gambas + hojas + tomate + 1 huevo + 1/2 aguacate + 1 tostada + AOVE. Cena ligera para no recargar.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">490 kcal</span><span class="macro-chip chip-p">42g P</span><span class="macro-chip chip-c">30g C</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-total">
+        <div><div class="day-total-label">Total</div><div class="day-total-val">~2.110 kcal</div></div>
+        <div style="text-align:right"><div class="day-total-label">Proteína</div><div class="day-total-val">145g</div></div>
+      </div>
+    </div>
+
+    <!-- DOMINGO -->
+    <div class="day-card">
+      <div class="day-card-header">
+        <div class="day-name">Domingo</div>
+        <span class="day-type-badge day-rest">Descanso + Batch cooking</span>
+      </div>
+      <div class="meals-list">
+        <div class="meal-row">
+          <div class="meal-time">09:00</div>
+          <div>
+            <div class="meal-name">Tortitas proteicas avena</div>
+            <div class="meal-note">2 huevos + 50g avena + 1 scoop proteína + 1 plátano triturados, plancha. Topping: yogur + frutos rojos. <strong>Alt:</strong> revuelto huevos + salmón + tostadas.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">510 kcal</span><span class="macro-chip chip-p">45g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">14:00</div>
+          <div>
+            <div class="meal-name">Comida del batch · lo cocinado del prep</div>
+            <div class="meal-note">Bowl con lo preparado de domingo: 180g de la proteína de la semana + 60g quinoa o arroz + verduras asadas + AOVE.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">580 kcal</span><span class="macro-chip chip-p">48g P</span><span class="macro-chip chip-c">55g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">17:30</div>
+          <div>
+            <div class="meal-name">Merienda · yogur + fruta + nueces</div>
+            <div class="meal-note">200g yogur griego + 100g frutos rojos o 1 manzana + 15g nueces.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">300 kcal</span><span class="macro-chip chip-p">22g P</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">20:30</div>
+          <div>
+            <div class="meal-name">Cena ligera · tortilla + ensalada</div>
+            <div class="meal-note">Tortilla 3 huevos + 60g jamón cocido + ensalada con tomate y aguacate + 1 tostada. <strong>Alt:</strong> sopa miso + salmón a la plancha + verduras.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">490 kcal</span><span class="macro-chip chip-p">38g P</span><span class="macro-chip chip-c">25g C</span></div>
+          </div>
+        </div>
+        <div class="meal-row">
+          <div class="meal-time">22:00</div>
+          <div>
+            <div class="meal-name">Snack opcional · queso fresco + miel</div>
+            <div class="meal-note">100g queso fresco batido + 1 cdta miel + canela. Para días que terminas con hambre.</div>
+            <div class="meal-macros"><span class="macro-chip chip-kcal">130 kcal</span><span class="macro-chip chip-p">14g P</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="day-total">
+        <div><div class="day-total-label">Total</div><div class="day-total-val">~2.010 kcal</div></div>
+        <div style="text-align:right"><div class="day-total-label">Proteína</div><div class="day-total-val">167g</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="alert amber" style="margin-top:32px">
+    <strong>Hambre antes de dormir.</strong> Es una señal frecuente en déficit. La regla: si tienes hambre <strong>real</strong> a las 22:30, el snack opcional (queso fresco + nueces, yogur Skyr, lata atún + tortitas) es preferible a aguantar y atracarte al día siguiente. Está contabilizado en el plan. No es trampa, es ingeniería.
+  </div>
+
+  <div class="page-footer">
+    <span>Menú semana tipo · rotable</span>
+    <span>Misma estructura, ingredientes cambiantes</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 4: SNACKS
+══════════════════════════════════════ -->
+<div id="page-snacks" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Saciedad · pre-entreno · oficina</div>
+    <div class="page-title">Snacks que<em>sí entran</em></div>
+    <p class="page-desc">
+      Todos diseñados con proteína real, carbos limpios y poca grasa cuando no toca. Llevables a la oficina, rápidos, sin ultraprocesados. Para meriendas, pre-WOD, hambre de tarde o backup en cajón.
+    </p>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Pre-entreno · 45-60 min antes</div>
+    <div class="snack-grid">
+      <div class="snack-card">
+        <div class="snack-name">Plátano + miel + tortita arroz</div>
+        <div class="snack-desc">Carbo rápido sin grasa. El clásico antes de CF o running intenso.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">220 kcal</span><span class="macro-chip chip-c">50g C</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Yogur Skyr + plátano + granola</div>
+        <div class="snack-desc">200g yogur proteico + 1 plátano + 30g granola. Si tienes 60 min de margen.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">380 kcal</span><span class="macro-chip chip-p">28g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Batido whey + plátano + dátiles</div>
+        <div class="snack-desc">1 scoop whey + 1 plátano + 2 dátiles + agua. 5 min de digestión.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">320 kcal</span><span class="macro-chip chip-p">28g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Tortitas + crema cacahuete + dátiles</div>
+        <div class="snack-desc">3 tortitas + 1 cda crema cacahuete + 2 dátiles. Energía estable 60 min.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">340 kcal</span><span class="macro-chip chip-c">50g C</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Oficina · cajón de emergencia</div>
+    <div class="snack-grid">
+      <div class="snack-card">
+        <div class="snack-name">Lata atún + tortitas arroz</div>
+        <div class="snack-desc">1 lata atún natural + 3 tortitas + sal y limón. 5 min y zero excusas.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">240 kcal</span><span class="macro-chip chip-p">28g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">B3tter bar + 1 manzana</div>
+        <div class="snack-desc">Una barrita real (proteína + dátil + frutos secos) + fruta. Perfecto para reuniones.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">280 kcal</span><span class="macro-chip chip-p">10g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Yogur Skyr líquido + 1 fruta</div>
+        <div class="snack-desc">200ml Skyr beber + 1 manzana o pera. 20g proteína en 2 min.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">200 kcal</span><span class="macro-chip chip-p">22g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Huevos cocidos + zanahoria baby</div>
+        <div class="snack-desc">2 huevos cocidos del batch + zanahorias mini + sal. Saciedad de un cohete.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">200 kcal</span><span class="macro-chip chip-p">14g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Pavo en lonchas + queso fresco + tomate</div>
+        <div class="snack-desc">60g pavo + 80g queso fresco + tomate cherry. Para almuerzos relámpago.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">220 kcal</span><span class="macro-chip chip-p">30g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Pan integral + jamón ibérico + tomate</div>
+        <div class="snack-desc">1 tostada + 40g jamón ibérico + tomate rallado + AOVE. Mediterráneo de manual.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">260 kcal</span><span class="macro-chip chip-p">16g P</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Antojo dulce · sin descontrolar</div>
+    <div class="snack-grid">
+      <div class="snack-card">
+        <div class="snack-name">Yogur Skyr + cacao puro + dátiles</div>
+        <div class="snack-desc">200g Skyr + 1 cda cacao puro + 2 dátiles troceados. Sabe a postre, pinta a postre, no es postre.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">280 kcal</span><span class="macro-chip chip-p">22g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Helado proteico casero</div>
+        <div class="snack-desc">1 plátano congelado + 1 scoop whey + bebida vegetal batidos. Topping fresas o cacao.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">240 kcal</span><span class="macro-chip chip-p">28g P</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Chocolate negro 85% + nueces</div>
+        <div class="snack-desc">20g chocolate &gt;85% + 10g nueces. 5 cuadraditos después de comer si te pide cuerpo.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">180 kcal</span><span class="macro-chip chip-g">12g G</span></div>
+      </div>
+      <div class="snack-card">
+        <div class="snack-name">Mug cake proteico</div>
+        <div class="snack-desc">1 scoop whey + 1 huevo + 20g avena + 1 cdta cacao + canela. Microondas 1 min 30s.</div>
+        <div class="snack-meta"><span class="macro-chip chip-kcal">280 kcal</span><span class="macro-chip chip-p">30g P</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong>Regla del cajón.</strong> Si en tu mesa de oficina tienes <em>siempre</em> 4 cosas — 1 lata atún, 1 paquete tortitas arroz, 1 Skyr líquido pequeño y 1 B3tter bar — has eliminado el 90% de las decisiones malas. El hambre llega, abres cajón, hay solución. El hambre llega, no hay solución, te bajas a la máquina y se acabó el día.
+  </div>
+
+  <div class="page-footer">
+    <span>Snacks con propósito</span>
+    <span>Proteína primero, siempre</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 5: LISTA DE COMPRA
+══════════════════════════════════════ -->
+<div id="page-compra" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Lista semanal · 65–70€</div>
+    <div class="page-title">La compra<em>de la semana</em></div>
+    <p class="page-desc">
+      Una sola compra el sábado o domingo cubre la semana entera. Presupuesto objetivo <strong>~65€/semana</strong> ≈ 280€/mes (dentro de tus 300€). Los suplementos se reponen 1 vez/mes aparte. Mercadona / Lidl / Carrefour funcionan perfecto.
+    </p>
+  </div>
+
+  <div class="shop-budget-bar">
+    <div class="budget-stat">
+      <div class="budget-label">Presupuesto mensual</div>
+      <div class="budget-val">300 €</div>
+    </div>
+    <div class="budget-stat">
+      <div class="budget-label">Compra semana base</div>
+      <div class="budget-val green">~65 €</div>
+    </div>
+    <div class="budget-stat">
+      <div class="budget-label">Suplementos /mes</div>
+      <div class="budget-val accent">~30 €</div>
+    </div>
+    <div class="budget-stat">
+      <div class="budget-label">Margen comer fuera</div>
+      <div class="budget-val">~10 €/sem</div>
+    </div>
+  </div>
+
+  <div class="shop-grid">
+
+    <div class="shop-category">
+      <div class="cat-header">
+        <div class="cat-icon">🐟</div>
+        <div class="cat-name">Proteínas</div>
+        <div class="cat-budget">~25€</div>
+      </div>
+      <ul class="shop-items">
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Pechuga pollo<span class="shop-item-qty">1,2 kg · oferta granel</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Salmón fresco o congelado<span class="shop-item-qty">400g · 2 raciones</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Merluza congelada<span class="shop-item-qty">400g · más barato y mismo valor</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Pavo en filetes o ternera magra<span class="shop-item-qty">400g</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Atún natural en lata<span class="shop-item-qty">4 latas</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Huevos camperos<span class="shop-item-qty">12 unidades</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Jamón cocido extra / pavo lonchas<span class="shop-item-qty">200g · snacks oficina</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Jamón ibérico (opcional)<span class="shop-item-qty">80g · capricho mediterráneo</span></div></li>
+      </ul>
+    </div>
+
+    <div class="shop-category">
+      <div class="cat-header">
+        <div class="cat-icon">🌱</div>
+        <div class="cat-name">Proteínas vegetales</div>
+        <div class="cat-budget">~10€</div>
+      </div>
+      <ul class="shop-items">
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Tofu firme<span class="shop-item-qty">2 bloques (200-280g) · ~2€/ud</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Tempeh<span class="shop-item-qty">1 paquete 200g · más "carne" en textura</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Seitan ya cocinado<span class="shop-item-qty">200g · reemplazo directo del pollo</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Soja texturizada (granulada o fina)<span class="shop-item-qty">500g · dura un mes · ~3€</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Edamame congelado<span class="shop-item-qty">300g · snack y toppings</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Hummus natural (opcional)<span class="shop-item-qty">1 tarrina · untar tostadas pre-WOD</span></div></li>
+      </ul>
+      <p style="font-size:11px; color:var(--muted); padding-top:12px; margin-top:8px; border-top:1px dashed var(--border); line-height:1.6;">
+        <strong style="color:var(--text)">Rotación:</strong> no compres todo en la misma semana. Elige 2-3 opciones por semana y rota. Si haces 3 días vegetales, reduce a la mitad la compra de pollo/pavo de arriba — el presupuesto cuadra igual.
+      </p>
+    </div>
+
+    <div class="shop-category">
+      <div class="cat-header">
+        <div class="cat-icon">🥛</div>
+        <div class="cat-name">Lácteos y proteína</div>
+        <div class="cat-budget">~12€</div>
+      </div>
+      <ul class="shop-items">
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Yogur Skyr / Arla Pro / Danone Pro<span class="shop-item-qty">6 unidades</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Yogur griego natural sin azúcar<span class="shop-item-qty">1 tarrina grande</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Queso fresco batido 0%<span class="shop-item-qty">2 tarrinas</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Bebida vegetal sin azúcar (avena o almendra)<span class="shop-item-qty">1 brick</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Queso curado o feta<span class="shop-item-qty">100g · ensaladas</span></div></li>
+      </ul>
+    </div>
+
+    <div class="shop-category">
+      <div class="cat-header">
+        <div class="cat-icon">🌾</div>
+        <div class="cat-name">Carbos</div>
+        <div class="cat-budget">~8€</div>
+      </div>
+      <ul class="shop-items">
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Arroz basmati o integral<span class="shop-item-qty">1 kg · dura 3 sem</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Quinoa<span class="shop-item-qty">500g · dura 4 sem</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Copos de avena<span class="shop-item-qty">500g · desayunos</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Pan integral 100% (centeno o espelta)<span class="shop-item-qty">1 barra</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Boniato + patata<span class="shop-item-qty">1,5 kg</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Legumbres cocidas (lentejas, garbanzos)<span class="shop-item-qty">2 botes</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Tortitas de arroz/maíz integrales<span class="shop-item-qty">1 paquete</span></div></li>
+      </ul>
+    </div>
+
+    <div class="shop-category">
+      <div class="cat-header">
+        <div class="cat-icon">🥬</div>
+        <div class="cat-name">Verduras y fruta</div>
+        <div class="cat-budget">~15€</div>
+      </div>
+      <ul class="shop-items">
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Bolsa hojas verdes (rúcula/mezclum)<span class="shop-item-qty">2 bolsas</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Brócoli<span class="shop-item-qty">500g</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Calabacín · pimiento · cebolla<span class="shop-item-qty">surtido asar</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Tomate · pepino · zanahoria<span class="shop-item-qty">ensaladas oficina</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Espinacas frescas o congeladas<span class="shop-item-qty">300g</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Plátanos<span class="shop-item-qty">8 unidades</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Frutos rojos (frescos o congelados)<span class="shop-item-qty">300g</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Manzanas o peras<span class="shop-item-qty">5 unidades</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Aguacate<span class="shop-item-qty">3 unidades</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Limones<span class="shop-item-qty">4 uds · aliñar todo</span></div></li>
+      </ul>
+    </div>
+
+    <div class="shop-category">
+      <div class="cat-header">
+        <div class="cat-icon">🥑</div>
+        <div class="cat-name">Grasas y extras</div>
+        <div class="cat-budget">~5€</div>
+      </div>
+      <ul class="shop-items">
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">AOVE (botella grande)<span class="shop-item-qty">dura 4-6 sem</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Mantequilla de cacahuete 100%<span class="shop-item-qty">dura 3-4 sem</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Nueces o almendras mixtas<span class="shop-item-qty">200g</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Dátiles Medjool o naturales<span class="shop-item-qty">200g · pre-entreno</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Tahini (opcional)<span class="shop-item-qty">aliño Harvard</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Chocolate negro &gt;85%<span class="shop-item-qty">1 tableta</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Especias / salsa soja / canela<span class="shop-item-qty">reponer si falta</span></div></li>
+      </ul>
+    </div>
+
+    <div class="shop-category">
+      <div class="cat-header">
+        <div class="cat-icon">💊</div>
+        <div class="cat-name">Suplementos (mensual)</div>
+        <div class="cat-budget">~30€/mes</div>
+      </div>
+      <ul class="shop-items">
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Proteína Natruly vegan o MyProtein<span class="shop-item-qty">1kg · dura 6-7 sem</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Creatina monohidrato<span class="shop-item-qty">5g/día</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Omega-3 LifePro 3-TG<span class="shop-item-qty">2 caps comida + 1 cena</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Vitamina D3+K2<span class="shop-item-qty">2 perlas/día</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">Magnesio bisglicinato<span class="shop-item-qty">2 caps antes dormir</span></div></li>
+        <li class="shop-item" onclick="toggleItem(this)"><div class="shop-check"></div><div class="shop-item-text">B12 Solgar 1000 µg<span class="shop-item-qty">2-3 x/semana</span></div></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="alert">
+    <strong>Versión barata (~50€/sem)</strong> — Sustituye salmón fresco por <strong>merluza o caballa congelada</strong> y pechuga pollo entera (en lugar de filetes). Compra legumbres secas (vienen a 1€/kg vs 1,50€/bote). Frutos rojos congelados. Olvida el ibérico y el feta. Sigue siendo limpio, alto en proteína y aburrido en el buen sentido.
+  </div>
+
+  <div class="page-footer">
+    <span>Compra base semanal · 6 categorías</span>
+    <span id="shop-count">0 / 41 items</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 6: MEAL PREP
+══════════════════════════════════════ -->
+<div id="page-prep" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Domingo · 60 min</div>
+    <div class="page-title">Meal prep<em>de domingo</em></div>
+    <p class="page-desc">
+      1 hora de cocina el domingo = semana resuelta. Encajado mientras paseas los perros entre tandas. La clave: <strong>preparar piezas, no platos cerrados</strong>. Así cada día montas combinaciones distintas sin aburrirte.
+    </p>
+  </div>
+
+  <div class="block">
+    <div class="section-label">El flujo · 60 min con timer</div>
+    <div class="rules-list">
+      <div class="rule-row">
+        <div class="rule-n">0:00</div>
+        <div>
+          <div class="rule-title">Horno a 200°C · pones agua a hervir · arroz/quinoa al fuego</div>
+          <div class="rule-desc">Mientras se calientan, sacas todo de la nevera. Boniato y patata cortados en daditos a una bandeja. Pimientos y calabacín en otra. Brócoli aparte.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">0:10</div>
+        <div>
+          <div class="rule-title">Verduras al horno · 30-35 min · AOVE + sal</div>
+          <div class="rule-desc">2 bandejas: una con boniato/patata, otra con calabacín/pimiento/cebolla. Brócoli sin AOVE para meterlo los últimos 12 min. Olvídate hasta el timer.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">0:15</div>
+        <div>
+          <div class="rule-title">Pollo a la plancha · 4 pechugas · 12 min</div>
+          <div class="rule-desc">Cortas las pechugas en filetes medianos, sal + pimentón + ajo en polvo. Plancha caliente 6 min cada lado. Reservas. Para wraps de jueves: lo dejas en tiras.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">0:30</div>
+        <div>
+          <div class="rule-title">Huevos cocidos · 6 unidades · 10 min</div>
+          <div class="rule-desc">Olla con los huevos del lunes para snack rápido toda la semana. Hierven 10 min, agua fría para que pelen bien.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">0:35</div>
+        <div>
+          <div class="rule-title">Salmón al horno · 2 raciones · 15 min</div>
+          <div class="rule-desc">Cuando salgan las verduras, entra el salmón. Limón + AOVE + sal + eneldo. 12-15 min a 180°C. Una ración para martes, otra para viernes.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">0:50</div>
+        <div>
+          <div class="rule-title">Tuppers + nevera</div>
+          <div class="rule-desc">5 tuppers de almuerzo (uno por día oficina + uno backup). Verduras y carbos en envases separados grandes para combinar. Salmón en cristal. Huevos pelados o no, da igual.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Qué queda hecho al final de la hora</div>
+    <div class="prep-grid">
+      <div class="prep-card">
+        <div class="prep-time">Para 5 días</div>
+        <div class="prep-title">Pollo plancha</div>
+        <ul class="prep-list">
+          <li>4 pechugas (~800g cocido)</li>
+          <li>40g proteína por ración (5 raciones)</li>
+          <li>Aguanta 4 días en nevera</li>
+          <li>Para almuerzos L-M-V y wraps J</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-p">200g P total</span></div>
+      </div>
+      <div class="prep-card">
+        <div class="prep-time">Para 2 días</div>
+        <div class="prep-title">Salmón al horno</div>
+        <ul class="prep-list">
+          <li>2 raciones de 180g</li>
+          <li>Martes cena + viernes cena</li>
+          <li>Omega-3 garantizado</li>
+          <li>Recalentar suave o frío</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-p">90g P</span><span class="macro-chip chip-g">30g G</span></div>
+      </div>
+      <div class="prep-card">
+        <div class="prep-time">Para 5 días</div>
+        <div class="prep-title">Carbos cocidos</div>
+        <ul class="prep-list">
+          <li>500g arroz basmati cocido</li>
+          <li>400g quinoa cocida</li>
+          <li>600g boniato + patata asados</li>
+          <li>Mezclar y combinar libremente</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-c">~350g C base</span></div>
+      </div>
+      <div class="prep-card">
+        <div class="prep-time">Para toda la semana</div>
+        <div class="prep-title">Verduras asadas + crudas</div>
+        <ul class="prep-list">
+          <li>2 bandejas verduras asadas</li>
+          <li>Bolsa hojas + tomate cortado a parte</li>
+          <li>Brócoli al vapor de refuerzo</li>
+          <li>Listas para tirar al plato</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">~600 kcal totales</span></div>
+      </div>
+      <div class="prep-card">
+        <div class="prep-time">Para snacks</div>
+        <div class="prep-title">Huevos cocidos · 6</div>
+        <ul class="prep-list">
+          <li>2 huevos = snack 14g proteína</li>
+          <li>Para meriendas oficina</li>
+          <li>O añadidos a ensaladas</li>
+          <li>Pelados o sin pelar</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-p">42g P total</span></div>
+      </div>
+      <div class="prep-card">
+        <div class="prep-time">Opcional</div>
+        <div class="prep-title">Vinagreta + salsa tahini</div>
+        <ul class="prep-list">
+          <li>Bote vinagreta: AOVE + limón + mostaza + sal</li>
+          <li>Bote tahini: tahini + agua + limón + ajo</li>
+          <li>Aguantan 10 días</li>
+          <li>Diferencia abismal vs aliñar día a día</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-g">grasa buena</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong>El sábado se compra · el domingo se cocina · el jueves se replanifica</strong>. Si el jueves ves que algo se está poniendo regular en la nevera, lo metes en la cena del jueves o lo congelas en porciones. Lo que no haces el domingo lo pagas el miércoles a las 21:00 con un Glovo.
+  </div>
+
+  <div class="page-footer">
+    <span>1 hora · semana resuelta</span>
+    <span>Preparar piezas, montar platos</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 7: COMER FUERA
+══════════════════════════════════════ -->
+<div id="page-fuera" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Oficina · social · viajes</div>
+    <div class="page-title">Cuando<em>comes fuera</em></div>
+    <p class="page-desc">
+      No tiene por qué descarrilar la semana. Tu plan está pensado para vida real: oficina, comidas con compañeros, planes con tu pareja, restaurantes. Tres reglas y unas cuantas plantillas resuelven el 95% de los casos.
+    </p>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Las 3 reglas universales</div>
+    <div class="rules-list">
+      <div class="rule-row">
+        <div class="rule-n">1</div>
+        <div>
+          <div class="rule-title">Proteína primero, siempre identificable</div>
+          <div class="rule-desc">Antes de mirar nada más, busca una pieza de proteína &gt;150g: pollo, pescado, ternera, huevos, atún, gambas, queso fresco. Si la comida no tiene proteína clara, no es una comida — es un snack disfrazado de plato.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">2</div>
+        <div>
+          <div class="rule-title">Verdura abundante · más de lo que crees necesario</div>
+          <div class="rule-desc">Pide una ensalada de acompañamiento aunque ya venga con guarnición. Es saciedad gratis y volumen sin descontrolar. La doble verdura es la palanca más infravalorada de comer fuera.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">3</div>
+        <div>
+          <div class="rule-title">Carbo medido · pan o postre, no las dos</div>
+          <div class="rule-desc">Si el plato ya trae arroz/patata/pasta, salta la cesta de pan. Si tomas postre, pasa del pan. Las dos cosas a la vez es donde se acumulan las kcal silenciosas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Plantillas por sitio</div>
+    <div class="prep-grid">
+
+      <div class="prep-card">
+        <div class="prep-time">Bowl bar</div>
+        <div class="prep-title">Honest Greens</div>
+        <ul class="prep-list">
+          <li><strong>Base:</strong> hojas verdes (no arroz si ya has comido carbo en desayuno alto)</li>
+          <li><strong>Proteína:</strong> doble pollo, salmón o ternera</li>
+          <li><strong>Toppings:</strong> aguacate, garbanzos, huevo, tomate, zanahoria</li>
+          <li><strong>Dressing:</strong> tahini-limón o vinagreta clásica · evitar cremosos azucarados</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">~650 kcal</span><span class="macro-chip chip-p">50g P</span></div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-time">Poke bowl</div>
+        <div class="prep-title">Poke / Pokébar</div>
+        <ul class="prep-list">
+          <li><strong>Base:</strong> 50% arroz integral + 50% hojas verdes (mitad y mitad)</li>
+          <li><strong>Proteína:</strong> doble salmón o atún (pide ración extra)</li>
+          <li><strong>Toppings:</strong> edamame, aguacate (1/2), pepino, mango</li>
+          <li><strong>Salsa:</strong> ponzu o spicy mayo light · evitar teriyaki (mucho azúcar)</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">~700 kcal</span><span class="macro-chip chip-p">45g P</span></div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-time">Tradicional</div>
+        <div class="prep-title">Restaurante español</div>
+        <ul class="prep-list">
+          <li><strong>1º:</strong> ensalada mixta, gazpacho, sopa, ensalada tomate</li>
+          <li><strong>2º:</strong> plancha de pescado o carne magra + guarnición de verdura</li>
+          <li><strong>Saltar:</strong> arroces grasos, fritos, salsas pesadas, queso para untar</li>
+          <li><strong>Postre:</strong> fruta de temporada o café solo</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">~700 kcal</span><span class="macro-chip chip-p">45g P</span></div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-time">Italiano</div>
+        <div class="prep-title">Pizza / pasta</div>
+        <ul class="prep-list">
+          <li><strong>Pizza:</strong> base fina, tomate, mozzarella, jamón o atún, rúcula. Salta los pepperonis embutidos</li>
+          <li><strong>Pasta:</strong> ragú boloñesa o pollo, marinera con gambas. Salta carbonaras y cremosas pesadas</li>
+          <li><strong>Acompañar:</strong> ensalada grande de inicio</li>
+          <li><strong>Postre:</strong> tiramisú compartido, no entero</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">~850 kcal</span><span class="macro-chip chip-p">40g P</span></div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-time">Asiático</div>
+        <div class="prep-title">Sushi / japonés</div>
+        <ul class="prep-list">
+          <li><strong>Empezar:</strong> edamame + sopa miso + sashimi</li>
+          <li><strong>Pedir:</strong> nigiris de salmón/atún/dorada · maki simples</li>
+          <li><strong>Evitar:</strong> rolls fritos (tempura, crunch), arroz con mayo, salsas dulces</li>
+          <li><strong>Tip:</strong> wasabi y jengibre cuanto quieras · soja con moderación</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">~700 kcal</span><span class="macro-chip chip-p">45g P</span></div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-time">Día social</div>
+        <div class="prep-title">Cervezas y picoteo</div>
+        <ul class="prep-list">
+          <li><strong>Antes:</strong> come con proteína (yogur Skyr + huevos cocidos)</li>
+          <li><strong>Pide tú:</strong> boquerones, pulpo, mejillones, atún, tortilla, jamón</li>
+          <li><strong>Evita lo industrial:</strong> patatas bravas grandes, ensaladilla con mahonesa, fritos</li>
+          <li><strong>Cerveza:</strong> 1-2 sin culpa · si va a haber 4-5, alternar con agua o cero</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">~700 kcal</span><span class="macro-chip chip-p">35g P</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Oficina · si no llevas tupper</div>
+    <table class="macro-table">
+      <thead>
+        <tr><th>Opción</th><th>Qué pedir</th><th>Kcal aprox</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Honest Greens cercano</td>
+          <td>Bowl Mediterranean Power + doble proteína + ensalada base</td>
+          <td>~650 kcal</td>
+        </tr>
+        <tr>
+          <td>Poke bowl</td>
+          <td>50% arroz + 50% hojas + doble salmón/atún + edamame + aguacate</td>
+          <td>~700 kcal</td>
+        </tr>
+        <tr>
+          <td>Cafetería oficina</td>
+          <td>1º ensalada o sopa · 2º plancha + verdura · saltar pan/postre dulce</td>
+          <td>~600 kcal</td>
+        </tr>
+        <tr>
+          <td>Supermercado emergencia</td>
+          <td>2 yogures Skyr + bolsa hojas envasada + 1 lata atún + 1 manzana + 1 plátano + tortitas</td>
+          <td>~550 kcal</td>
+        </tr>
+        <tr>
+          <td>Glovo de oficina</td>
+          <td>Pide directamente a un bowl bar — evita pizza, kebab, hamburguesas</td>
+          <td>~700 kcal</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert">
+    <strong>Cena social descontrolada:</strong> el día siguiente <em>no</em> compenses saltándote comidas. Vuelves a la rutina normal, sube proteína 20g extra si puedes, mete una caminata extra de 30 min, y olvídalo. Un día no rompe nada. Una semana de penitencia para "arreglarlo" sí rompe la adherencia.
+  </div>
+
+  <div class="page-footer">
+    <span>Vida real · estructura sin rigidez</span>
+    <span>Las 3 reglas resuelven el 95%</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 8: AJUSTES
+══════════════════════════════════════ -->
+<div id="page-ajustes" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Adaptación · 2-4 semanas</div>
+    <div class="page-title">Cómo<em>ajustar el plan</em></div>
+    <p class="page-desc">
+      Ningún plan funciona en línea recta. Lo que define el resultado es <strong>cómo respondes cuando algo no va según lo previsto</strong>. Aquí están los 6 escenarios típicos con la palanca correcta para cada uno. No cambies todo a la vez — un cambio, dos semanas, evalúa.
+    </p>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Las palancas, por orden de uso</div>
+    <p style="font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:24px;">
+      Antes de tocar comida: revisa <strong style="color:var(--text)">sueño · estrés · pasos · alcohol</strong>. El 70% de los estancamientos vienen de aquí, no de las calorías. Solo cuando sepas que esto está bien, mueves macros.
+    </p>
+
+    <div class="adjust-grid">
+
+      <div class="adjust-card">
+        <div class="adjust-header red">⚠️ Tengo hambre real toda la tarde</div>
+        <div class="adjust-body">
+          <p><strong>Primero:</strong> mira si has llegado a 175g de proteína en las 3 primeras comidas. Si no, es la causa.</p>
+          <p><strong>Si la proteína está bien:</strong> añade 20g de carbo en el almuerzo (10g arroz seco extra) y mueve un snack de 200 kcal a las 17h.</p>
+          <p><strong>Si persiste a las 2 sem:</strong> sube 100 kcal al día (5g grasa + 20g carbo). El hambre persistente es señal de déficit demasiado agresivo.</p>
+        </div>
+      </div>
+
+      <div class="adjust-card">
+        <div class="adjust-header amber">📉 Llevo 3 semanas sin bajar de peso</div>
+        <div class="adjust-body">
+          <p><strong>Antes de tocar nada:</strong> revisa cintura (en ayunas) y fotos. Si la cintura baja aunque el peso no, estás haciendo recomposición y vas perfecto.</p>
+          <p><strong>Si cintura tampoco se mueve:</strong> añade 30 min de paseo diario antes que recortar. El NEAT pesa más que tocar comida.</p>
+          <p><strong>Si tras 2 sem más sigue plano:</strong> recorta 150 kcal (de carbos en día de oficina). No de proteína, nunca.</p>
+        </div>
+      </div>
+
+      <div class="adjust-card">
+        <div class="adjust-header amber">😴 Llego sin chispa al WOD</div>
+        <div class="adjust-body">
+          <p><strong>Primera causa habitual:</strong> carbos pre-entreno insuficientes. Sube el pre-WOD a 50-60g de carbo (un plátano + 3 tortitas + miel).</p>
+          <p><strong>Si dura 4-5 días seguidos:</strong> sube 100-150 kcal en los días CF, todas de carbos. Probablemente estás muy en déficit para tu carga real.</p>
+          <p><strong>Revisa también:</strong> HRV en el Garmin. Si está bajo sostenidamente, es estrés o sueño, no comida.</p>
+        </div>
+      </div>
+
+      <div class="adjust-card">
+        <div class="adjust-header red">⬇️ Bajo de peso muy rápido (&gt;0,8 kg/sem)</div>
+        <div class="adjust-body">
+          <p><strong>Mala señal aunque parezca buena.</strong> Pérdidas rápidas en alguien que ya entrena duro = pérdida muscular y agua, no grasa.</p>
+          <p><strong>Acción inmediata:</strong> sube 200 kcal/día (mitad carbos, mitad grasa). Mantén proteína igual. Es probable que tu gasto real sea mayor que 2700 kcal.</p>
+          <p><strong>Después:</strong> verifica con la cintura y rendimiento en CF. Si fuerza/marcas bajan, sube más.</p>
+        </div>
+      </div>
+
+      <div class="adjust-card">
+        <div class="adjust-header green">💪 Todo va bien · sigo bajando 0,3-0,5 kg/sem</div>
+        <div class="adjust-body">
+          <p><strong>No toques nada.</strong> Estás en el punto dulce. Mantén proteína, carbos ciclados, descanso. Revaluar en 4 semanas.</p>
+          <p><strong>Excepción:</strong> cada 6-8 sem mete un "diet break" de 5-7 días en mantenimiento (~2500 kcal). Resetea leptina, baja cortisol, mejora adherencia.</p>
+          <p><strong>Foto + cintura cada 2 sem:</strong> es lo que valida que pierdes grasa, no agua o músculo.</p>
+        </div>
+      </div>
+
+      <div class="adjust-card">
+        <div class="adjust-header dark">🍕 Mala semana · descontrolado social</div>
+        <div class="adjust-body">
+          <p><strong>No es el fin del mundo.</strong> Una cena/finde fuera no rompe el plan — la respuesta sí puede romperlo.</p>
+          <p><strong>Lunes siguiente:</strong> rutina normal, no menos calorías ni "ayuno reparador". Mete una caminata extra y vuelve al menú.</p>
+          <p><strong>Si pasa 2 semanas seguidas:</strong> mira qué está fallando — ¿planificas las cenas?, ¿llevas snack al cajón?, ¿estás durmiendo bien? El plan se ajusta a tu vida, no al revés.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Métricas que miras cada domingo</div>
+    <table class="macro-table">
+      <thead>
+        <tr><th>Métrica</th><th>Frecuencia</th><th>Qué te dice</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Peso en ayunas</td>
+          <td>Domingo mañana</td>
+          <td>Tendencia 4 semanas, no día a día. Objetivo: -0,3-0,5 kg/sem</td>
+        </tr>
+        <tr>
+          <td>Cintura (ombligo)</td>
+          <td>Cada 2 sem</td>
+          <td>El indicador real de grasa abdominal. Más fiable que el peso</td>
+        </tr>
+        <tr>
+          <td>Fotos (frente/lateral)</td>
+          <td>Cada 2 sem</td>
+          <td>Lo que más motiva a 2-3 meses vista</td>
+        </tr>
+        <tr>
+          <td>Energía 1-10 al despertar</td>
+          <td>Diario</td>
+          <td>Si la media semanal baja de 6 → algo necesita ajuste</td>
+        </tr>
+        <tr>
+          <td>HRV + FC reposo (Garmin)</td>
+          <td>Diario</td>
+          <td>HRV bajo sostenido = estrés acumulado o déficit excesivo</td>
+        </tr>
+        <tr>
+          <td>Rendimiento box (marcas, RPE)</td>
+          <td>Semanal</td>
+          <td>Si los pesos bajan o el WOD se hace cuesta arriba → sube comida</td>
+        </tr>
+        <tr>
+          <td>Sueño (horas + calidad)</td>
+          <td>Diario</td>
+          <td>&lt;7h sostenido sabotea cualquier plan, por bueno que sea</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert green">
+    <strong>La regla de oro del ajuste:</strong> un cambio cada vez, dos semanas mínimo de espera, decisión basada en <em>tendencias</em>, no en datos puntuales. Y siempre: <strong>mover más antes que comer menos.</strong> Tu cuerpo agradece más caminar 30 min extra que perder 200 kcal del plato.
+  </div>
+
+  <div class="page-footer">
+    <span>Plan vivo · revisa cada 2-4 semanas</span>
+    <span>Consistencia &gt; perfección</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 9: DÍA OFICINA
+══════════════════════════════════════ -->
+<div id="page-oficina" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">L · Ma · Mi · 0830–1730 sentado</div>
+    <div class="page-title">Día de<em>oficina</em></div>
+    <p class="page-desc">
+      9 horas sentado es el escenario donde más fácil descarrilla cualquier plan. Tres palancas resuelven el 90%: <strong>tupper resuelto antes de salir de casa, hidratación constante, micro-pausas de movimiento cada hora.</strong> Sin esto, los lunes-martes-miércoles te quitan toda la semana.
+    </p>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Tu día tipo · L/Ma/Mi en oficina + CrossFit</div>
+    <div class="office-flow">
+
+      <div class="office-row">
+        <div class="office-time">07:00</div>
+        <div>
+          <div class="office-action">Despertar · agua + creatina</div>
+          <div class="office-desc">500ml agua nada más levantarte. 5g de creatina con el primer trago. Antes que el café — la cafeína en estómago vacío con cortisol alto no es ideal.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">07:30</div>
+        <div>
+          <div class="office-action">Paseo perros · 1h · luz natural</div>
+          <div class="office-desc">Esto vale por casi 1 entreno bajo. La luz natural en los ojos regula el ritmo circadiano y duermes mejor por la noche. Sin auriculares los primeros 15 min — presencia real.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">08:30</div>
+        <div>
+          <div class="office-action">Desayuno proteico · 1ª café del día</div>
+          <div class="office-desc">Bowl avena + whey + plátano + crema cacahuete <strong>o</strong> huevos + tostadas + aguacate. 35-42g proteína primera hora del día = saciedad hasta el almuerzo. Café 1 con leche o solo.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">09:00</div>
+        <div>
+          <div class="office-action">Llegada oficina · botella 1.5L sobre la mesa</div>
+          <div class="office-desc">La botella visible es media batalla de la hidratación. Objetivo: vacía a las 13:00, rellena hasta las 17:00 → 3L de agua entre llegada y entrenamiento. <strong>Café 2</strong> de la mañana antes de las 11:00.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">10:30</div>
+        <div>
+          <div class="office-action">Micro-pausa · 3 min de pie + agua</div>
+          <div class="office-desc">Cada 60-90 min: levantarse, andar 2-3 min, sentadillas o estirar al lado de la mesa. El daño de sentarse 9h no se compensa con 1h de WOD — pero estas micro-pausas sí lo amortiguan mucho.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">13:30</div>
+        <div>
+          <div class="office-action">Almuerzo Harvard · tupper de casa</div>
+          <div class="office-desc">200g de proteína + 80g (seco) de carbo + media bandeja de verdura + AOVE + vinagreta. Vitamina D + omega-3 con esta comida (la grasa mejora la absorción). <strong>Café 3</strong> después si quieres — el último antes de las 14:00.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">14:00</div>
+        <div>
+          <div class="office-action">Caminata post-comida · 15 min mínimo</div>
+          <div class="office-desc">Es la palanca metabólica más infravalorada del día. Baja la glucosa postprandial, mejora digestión, reduce el bajón de las 16h. Vuelta a la manzana de la oficina o paseo sin móvil.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">17:00</div>
+        <div>
+          <div class="office-action">Pre-WOD del cajón · café 4 (último)</div>
+          <div class="office-desc">Tostadas + atún + aguacate o tortitas + crema cacahuete + dátiles + scoop proteína con agua. <strong>Sin café después de las 17:00</strong> aunque tengas WOD a las 19 — la cafeína se acumula y te quita sueño profundo.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">17:30</div>
+        <div>
+          <div class="office-action">Salida → box / running</div>
+          <div class="office-desc">Mochila lista la noche anterior. Pre-WOD digerido 60-90 min antes. Si el box queda lejos: tienes margen comiendo a las 17h.</div>
+        </div>
+      </div>
+
+      <div class="office-row">
+        <div class="office-time">20:30</div>
+        <div>
+          <div class="office-action">Cena post-WOD · proteína + carbo limpio</div>
+          <div class="office-desc">Salmón/merluza/pavo + boniato o patata + verduras. Recarga glucógeno y proteína a las puertas anabólicas. Última comida del día. Magnesio antes de dormir.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">El kit de supervivencia · oficina</div>
+    <div class="office-tools">
+
+      <div class="office-tool-card">
+        <div class="office-tool-title"><span class="office-tool-icon">💧</span> Botella reutilizable 1,5L</div>
+        <div class="office-tool-desc">Sobre la mesa, visible. Objetivo: vacía a mediodía. La sed se enmascara con hambre — bebes y resulta que solo era sed.</div>
+      </div>
+
+      <div class="office-tool-card">
+        <div class="office-tool-title"><span class="office-tool-icon">📦</span> Cajón anti-pánico</div>
+        <div class="office-tool-desc">1 lata atún · 1 paquete tortitas · 1 Skyr líquido · 1 B3tter bar · 1 manzana. Reposición cada lunes. Resuelve cualquier "me he olvidado el tupper".</div>
+      </div>
+
+      <div class="office-tool-card">
+        <div class="office-tool-title"><span class="office-tool-icon">⏱️</span> Timer cada 60 min</div>
+        <div class="office-tool-desc">Alarma silenciosa en el reloj: cada hora, te levantas 2-3 min. Andar a la cocina, estirar, mirar por la ventana. Marca el ritmo del día.</div>
+      </div>
+
+      <div class="office-tool-card">
+        <div class="office-tool-title"><span class="office-tool-icon">🥢</span> Tupper + bowl extra</div>
+        <div class="office-tool-desc">Llevar plato (proteína + carbo + verdura) por separado en 2 envases si quieres calentar solo la proteína y mantener la ensalada fría. Mejor textura.</div>
+      </div>
+
+      <div class="office-tool-card">
+        <div class="office-tool-title"><span class="office-tool-icon">☕</span> Café limit · corte 14:00</div>
+        <div class="office-tool-desc">400mg/día permitido. 4 cafés repartidos: 8:30 / 11:00 / 13:30 / pre-WOD 17:00 (si toca). Después de las 17:00, infusión sin teína (rooibos, manzanilla).</div>
+      </div>
+
+      <div class="office-tool-card">
+        <div class="office-tool-title"><span class="office-tool-icon">🥗</span> Bolsa hojas pre-cortada</div>
+        <div class="office-tool-desc">En la nevera de la oficina si hay. Volumen instantáneo a cualquier tupper que llegue con poca verdura. 100g de hojas verdes son 25 kcal y mucha saciedad.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">3 escenarios típicos · qué hacer</div>
+    <div class="adjust-grid">
+
+      <div class="adjust-card">
+        <div class="adjust-header dark">📵 Me he olvidado el tupper en casa</div>
+        <div class="adjust-body">
+          <p><strong>Opción A — Cajón:</strong> 1 lata atún + tortitas + manzana + Skyr líquido. 450 kcal, 40g proteína, listo en 3 minutos.</p>
+          <p><strong>Opción B — Supermercado:</strong> bolsa hojas envasada + 1 lata atún + 1 huevo cocido + 1 plátano + tortitas. Bajo techo en 10 min.</p>
+          <p><strong>Opción C — Bowl bar:</strong> Honest Greens, poke bar, Tasty Poke, Sweetgreen. Doble proteína + ensalada base, sin salsas cremosas.</p>
+        </div>
+      </div>
+
+      <div class="adjust-card">
+        <div class="adjust-header amber">🍪 Compañera trae galletas / bollería</div>
+        <div class="adjust-body">
+          <p><strong>Regla 1:</strong> "no, gracias" sin justificación larga. Cuanta más explicación, más insistencia.</p>
+          <p><strong>Regla 2:</strong> si vas a aceptar una vez, que sea 1, no 3. La 1ª disfruta, la 2ª y 3ª solo añaden kcal sin placer adicional.</p>
+          <p><strong>Regla 3:</strong> si la tentación es real y constante, pon en tu cajón <strong>chocolate &gt;85% en cuadraditos</strong>. Es tu antídoto consciente: 1-2 cuadraditos + 1 café = antojo resuelto en 80 kcal.</p>
+        </div>
+      </div>
+
+      <div class="adjust-card">
+        <div class="adjust-header red">🥱 Bajón de las 16:00 · no rindo</div>
+        <div class="adjust-body">
+          <p><strong>Primera causa:</strong> deshidratación. Vaso de agua grande antes de nada.</p>
+          <p><strong>Segunda:</strong> picos de glucosa del almuerzo. Si el almuerzo tuvo demasiados carbos refinados, la caída es brutal. Ajusta: más verdura, más proteína, carbo medido.</p>
+          <p><strong>Si toca WOD a las 19:</strong> el pre-WOD a las 17h es <em>obligatorio</em>, no opcional. Sin él, no rindes.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong>El día de oficina lo ganas la noche anterior.</strong> Tupper preparado + ropa de entreno en mochila + botella de agua en el bolso + cajón surtido. Hacer las cosas a las 21h del domingo te ahorra 3 decisiones malas el lunes a las 13h.
+  </div>
+
+  <div class="page-footer">
+    <span>Oficina · L · Ma · Mi</span>
+    <span>Tupper + agua + micro-pausas</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 10: PROTEÍNAS VEGETALES
+══════════════════════════════════════ -->
+<div id="page-vegetal" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Tofu · tempeh · seitan · legumbre</div>
+    <div class="page-title">Proteína<em>vegetal</em></div>
+    <p class="page-desc">
+      Rotar proteína vegetal 2-3 veces por semana <strong>no resta nada</strong> al objetivo: aporta fibra, micronutrientes, abarata la compra y rompe la monotonía del pollo-pollo-pollo. Aquí están las 7 opciones que conviene tener en el repertorio, con cómo prepararlas y dónde encajan en tu plan.
+    </p>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Las 7 que más rentan</div>
+    <div class="protein-grid">
+
+      <div class="protein-card">
+        <div class="protein-card-header">
+          <div class="protein-name">Tofu firme</div>
+          <span class="protein-badge">8g P / 100g</span>
+        </div>
+        <div class="protein-stats">
+          <div class="protein-stat"><div class="protein-stat-val">75</div><div class="protein-stat-lab">kcal</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">8g</div><div class="protein-stat-lab">prot</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">2g</div><div class="protein-stat-lab">carbo</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">5g</div><div class="protein-stat-lab">grasa</div></div>
+        </div>
+        <div class="protein-uses">
+          <strong style="color:var(--text)">Cómo:</strong> escurrir bien (entre paños 10 min), cortar en dados, marinar 15 min en soja + ajo + jengibre + sirope arce. Plancha caliente con poco aceite hasta dorar todas las caras. <strong style="color:var(--text)">Encaja en:</strong> bowls tipo poke, wok con verduras, ensaladas potentes.
+        </div>
+        <div class="protein-tip"><strong>Tip:</strong> 200g de tofu firme = 16g proteína. Para llegar a la ración de 40g, combina con un huevo o queso fresco. O ataca con 280g (es barato, ~1,80€).</div>
+      </div>
+
+      <div class="protein-card">
+        <div class="protein-card-header">
+          <div class="protein-name">Tempeh</div>
+          <span class="protein-badge">19g P / 100g</span>
+        </div>
+        <div class="protein-stats">
+          <div class="protein-stat"><div class="protein-stat-val">190</div><div class="protein-stat-lab">kcal</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">19g</div><div class="protein-stat-lab">prot</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">8g</div><div class="protein-stat-lab">carbo</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">11g</div><div class="protein-stat-lab">grasa</div></div>
+        </div>
+        <div class="protein-uses">
+          <strong style="color:var(--text)">Cómo:</strong> cortar en láminas finas, hervir 5 min para quitar amargor, luego marinar y plancha. <strong style="color:var(--text)">Encaja en:</strong> sustituye perfectamente al pavo en wok o salteados. Macros muy completos para una proteína vegetal. Bonus: fermentado = bueno para microbiota.
+        </div>
+        <div class="protein-tip"><strong>Tip:</strong> 180g cubre casi una ración completa (34g proteína). El más "carne" de las opciones vegetales por textura y densidad.</div>
+      </div>
+
+      <div class="protein-card">
+        <div class="protein-card-header">
+          <div class="protein-name">Seitan</div>
+          <span class="protein-badge">25g P / 100g</span>
+        </div>
+        <div class="protein-stats">
+          <div class="protein-stat"><div class="protein-stat-val">140</div><div class="protein-stat-lab">kcal</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">25g</div><div class="protein-stat-lab">prot</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">7g</div><div class="protein-stat-lab">carbo</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">2g</div><div class="protein-stat-lab">grasa</div></div>
+        </div>
+        <div class="protein-uses">
+          <strong style="color:var(--text)">Cómo:</strong> ya viene cocinado. Cortar en tiras, dorar en plancha con AOVE + pimentón + ajo. Listo en 6 min. <strong style="color:var(--text)">Encaja en:</strong> reemplazo directo de pollo en bowls Harvard. Textura masticable similar a la carne. Ojo: tiene gluten, no apto si hay intolerancia.
+        </div>
+        <div class="protein-tip"><strong>Tip:</strong> el campeón en proteína/kcal de las opciones vegetales. 160g = 40g proteína · solo 220 kcal. Mejor ratio que el pollo.</div>
+      </div>
+
+      <div class="protein-card">
+        <div class="protein-card-header">
+          <div class="protein-name">Soja texturizada</div>
+          <span class="protein-badge">50g P / 100g</span>
+        </div>
+        <div class="protein-stats">
+          <div class="protein-stat"><div class="protein-stat-val">340</div><div class="protein-stat-lab">kcal</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">50g</div><div class="protein-stat-lab">prot</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">30g</div><div class="protein-stat-lab">carbo</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">2g</div><div class="protein-stat-lab">grasa</div></div>
+        </div>
+        <div class="protein-uses">
+          <strong style="color:var(--text)">Cómo:</strong> hidratar 10 min en caldo de verduras o agua + soja. Escurrir bien y saltear como si fuera carne picada. <strong style="color:var(--text)">Encaja en:</strong> boloñesa, chili, tacos, relleno de pimientos. Bestial para volumen — 50g secos hidratan a ~150g cocido.
+        </div>
+        <div class="protein-tip"><strong>Tip:</strong> bote de 500g por ~3-4€ dura un mes. 50g secos = 25g proteína por ~170 kcal. La opción más barata del repertorio.</div>
+      </div>
+
+      <div class="protein-card">
+        <div class="protein-card-header">
+          <div class="protein-name">Edamame</div>
+          <span class="protein-badge">11g P / 100g</span>
+        </div>
+        <div class="protein-stats">
+          <div class="protein-stat"><div class="protein-stat-val">120</div><div class="protein-stat-lab">kcal</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">11g</div><div class="protein-stat-lab">prot</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">9g</div><div class="protein-stat-lab">carbo</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">5g</div><div class="protein-stat-lab">grasa</div></div>
+        </div>
+        <div class="protein-uses">
+          <strong style="color:var(--text)">Cómo:</strong> compra congelados pelados o con vaina. 4-5 min en agua hirviendo con sal. <strong style="color:var(--text)">Encaja en:</strong> snack de oficina (con vaina, te entretienes), topping de bowls poke, ensaladas. Sacian mucho.
+        </div>
+        <div class="protein-tip"><strong>Tip:</strong> 150g de edamame pelado = 16g proteína y 180 kcal. Perfecto como segunda proteína cuando el plato principal es ligero.</div>
+      </div>
+
+      <div class="protein-card">
+        <div class="protein-card-header">
+          <div class="protein-name">Garbanzos</div>
+          <span class="protein-badge">9g P / 100g coc</span>
+        </div>
+        <div class="protein-stats">
+          <div class="protein-stat"><div class="protein-stat-val">160</div><div class="protein-stat-lab">kcal</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">9g</div><div class="protein-stat-lab">prot</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">27g</div><div class="protein-stat-lab">carbo</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">3g</div><div class="protein-stat-lab">grasa</div></div>
+        </div>
+        <div class="protein-uses">
+          <strong style="color:var(--text)">Cómo:</strong> bote cocido directo (escurrir y enjuagar). Para crujientes: bandeja de horno + AOVE + pimentón + sal · 25 min a 200°C. <strong style="color:var(--text)">Encaja en:</strong> garbanzos al curry, ensaladas, hummus casero, snack crujiente al horno.
+        </div>
+        <div class="protein-tip"><strong>Tip:</strong> combinan proteína + carbo en el mismo ingrediente. Útil cuando quieres simplificar el plato. 1 bote (240g escurridos) = 22g proteína y 65g carbos.</div>
+      </div>
+
+      <div class="protein-card">
+        <div class="protein-card-header">
+          <div class="protein-name">Lentejas</div>
+          <span class="protein-badge">9g P / 100g coc</span>
+        </div>
+        <div class="protein-stats">
+          <div class="protein-stat"><div class="protein-stat-val">115</div><div class="protein-stat-lab">kcal</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">9g</div><div class="protein-stat-lab">prot</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">20g</div><div class="protein-stat-lab">carbo</div></div>
+          <div class="protein-stat"><div class="protein-stat-val">0,5g</div><div class="protein-stat-lab">grasa</div></div>
+        </div>
+        <div class="protein-uses">
+          <strong style="color:var(--text)">Cómo:</strong> bote cocido o secas hervidas 20 min. <strong style="color:var(--text)">Encaja en:</strong> estofado clásico con verduras, ensalada fría con atún, dahl indio, sopas. La lenteja roja partida se hace en 15 min sin remojo previo.
+        </div>
+        <div class="protein-tip"><strong>Tip:</strong> macros casi sin grasa. 200g cocidas = 18g proteína y 230 kcal. Combínalas con huevo o queso fresco para subir la ración de proteína a 30g+.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="section-label">Cómo encaja en tu semana</div>
+    <table class="macro-table">
+      <thead>
+        <tr><th>Día</th><th>Sustitución sugerida</th><th>Comida</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lunes</td>
+          <td>Pollo → seitan en tiras</td>
+          <td>Bowl Harvard del almuerzo · macros casi idénticos</td>
+        </tr>
+        <tr>
+          <td>Martes</td>
+          <td>Ternera → soja texturizada</td>
+          <td>Boloñesa con quinoa o pasta integral</td>
+        </tr>
+        <tr>
+          <td>Miércoles</td>
+          <td>2 latas atún → 200g tempeh marinado</td>
+          <td>Ensalada Harvard de mediodía</td>
+        </tr>
+        <tr>
+          <td>Jueves</td>
+          <td>Pavo → tofu firme + edamame</td>
+          <td>Wok con verduras + arroz integral</td>
+        </tr>
+        <tr>
+          <td>Viernes</td>
+          <td>Pollo → garbanzos al curry</td>
+          <td>Almuerzo de teletrabajo · bowl con quinoa</td>
+        </tr>
+        <tr>
+          <td>Sábado</td>
+          <td>Gambas → tofu sedoso en bowl poke</td>
+          <td>Comida flex post-running</td>
+        </tr>
+        <tr>
+          <td>Domingo</td>
+          <td>Lentejas con verdura + 1 huevo</td>
+          <td>Almuerzo del batch + suplemento de huevo</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="block">
+    <div class="section-label">3 recetas rápidas · 15-20 min</div>
+    <div class="prep-grid">
+
+      <div class="prep-card">
+        <div class="prep-time">20 min · 1 sartén</div>
+        <div class="prep-title">Boloñesa de soja texturizada</div>
+        <ul class="prep-list">
+          <li>50g soja texturizada hidratada en caldo</li>
+          <li>1 cebolla + 1 zanahoria picadas finas</li>
+          <li>1 lata tomate triturado + ajo + orégano</li>
+          <li>Sobre 100g pasta integral o sobre quinoa</li>
+          <li>Topping: queso parmesano rallado</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">620 kcal</span><span class="macro-chip chip-p">38g P</span><span class="macro-chip chip-c">75g C</span></div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-time">15 min · plancha + wok</div>
+        <div class="prep-title">Wok de tempeh y verduras</div>
+        <ul class="prep-list">
+          <li>180g tempeh hervido 5 min + marinado en soja</li>
+          <li>Plancha 4 min/lado hasta dorar</li>
+          <li>Wok: brócoli, pimiento, bok choy, cebolleta</li>
+          <li>Salsa: soja + sésamo + jengibre + ajo</li>
+          <li>Base: 80g arroz integral cocido</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">650 kcal</span><span class="macro-chip chip-p">40g P</span><span class="macro-chip chip-c">70g C</span></div>
+      </div>
+
+      <div class="prep-card">
+        <div class="prep-time">15 min · 1 olla</div>
+        <div class="prep-title">Dahl rápido de lentejas rojas</div>
+        <ul class="prep-list">
+          <li>100g lentejas rojas + 400ml caldo verduras</li>
+          <li>1 cebolla + 2 dientes ajo + jengibre rallado</li>
+          <li>1 cda curry + 1/2 cda cúrcuma + comino</li>
+          <li>100ml leche de coco light al final</li>
+          <li>Acompañar: 60g arroz basmati + cilantro fresco</li>
+        </ul>
+        <div class="prep-macros"><span class="macro-chip chip-kcal">580 kcal</span><span class="macro-chip chip-p">28g P</span><span class="macro-chip chip-c">90g C</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="alert amber">
+    <strong>Sobre los aminoácidos:</strong> el mito de "la proteína vegetal es incompleta" está superado. Si combinas legumbre + cereal en el mismo día (no hace falta en la misma comida), tienes el perfil de aminoácidos cubierto. Y la soja (tofu, tempeh, edamame, soja texturizada) <strong>ya es proteína completa por sí sola</strong>, igual que la carne. No necesitas obsesionarte con combinaciones.
+  </div>
+
+  <div class="alert green">
+    <strong>¿Por qué meter vegetal aunque seas omnívoro?</strong> Más fibra (mejora la microbiota, sacia más), más antioxidantes, mejor perfil de grasas, abarata la cesta (2-3€/ración vs 5-7€ de pescado fresco), y rompe la monotonía. No es "menos proteína" — es proteína distinta. Para tu objetivo de recomposición funciona exactamente igual si llegas a 175g totales.
+  </div>
+
+  <div class="page-footer">
+    <span>Proteína vegetal · 2-3 días/sem</span>
+    <span>Misma estructura, fuente distinta</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE 11: REGISTRO / DASHBOARD
+══════════════════════════════════════ -->
+<div id="page-registro" class="page">
+<div class="container">
+
+  <div class="page-hero">
+    <div class="tag">Tracking · domingos en ayunas</div>
+    <div class="page-title">Registro<em>progreso</em></div>
+    <p class="page-desc">
+      Una entrada por semana, <strong>domingo por la mañana en ayunas</strong>. Mismas condiciones siempre (misma báscula, misma hora, misma ropa). Lo que importa es la tendencia de 4 semanas, nunca el dato del día. Los datos se guardan en tu navegador — no se envían a ningún sitio.
+    </p>
+  </div>
+
+  <!-- RESUMEN AUTOMÁTICO -->
+  <div class="block">
+    <div class="section-label">Tu semana · automático</div>
+    <div class="week-summary-grid">
+
+      <div class="week-summary-card">
+        <div class="week-summary-label">Peso actual</div>
+        <div class="week-summary-value" id="sum-peso">—</div>
+        <div class="week-summary-sub" id="sum-peso-sub">Aún sin datos</div>
+      </div>
+
+      <div class="week-summary-card">
+        <div class="week-summary-label">Δ vs hace 4 semanas</div>
+        <div class="week-summary-value green" id="sum-peso-4w">—</div>
+        <div class="week-summary-sub">Objetivo: -0,4/-0,6 kg/sem</div>
+      </div>
+
+      <div class="week-summary-card">
+        <div class="week-summary-label">Cintura actual</div>
+        <div class="week-summary-value amber" id="sum-cintura">—</div>
+        <div class="week-summary-sub" id="sum-cintura-sub">El indicador real</div>
+      </div>
+
+      <div class="week-summary-card">
+        <div class="week-summary-label">Energía media (últ. 4)</div>
+        <div class="week-summary-value" id="sum-energia">—</div>
+        <div class="week-summary-sub">Alerta si baja de 6</div>
+      </div>
+
+      <div class="week-summary-card">
+        <div class="week-summary-label">Adherencia proteína</div>
+        <div class="week-summary-value green" id="sum-prot">—</div>
+        <div class="week-summary-sub">Semanas con ≥170g</div>
+      </div>
+
+      <div class="week-summary-card">
+        <div class="week-summary-label">Total registros</div>
+        <div class="week-summary-value" id="sum-total">0</div>
+        <div class="week-summary-sub">Semanas de plan</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INPUT FORM -->
+  <div class="block">
+    <div class="section-label">Registrar entrada de hoy</div>
+    <div class="dash-grid">
+
+      <div class="dash-card">
+        <div class="dash-card-label">Peso (en ayunas · domingo mañana)</div>
+        <div class="dash-input-row">
+          <input class="dash-input" type="number" id="inp-peso" placeholder="93.0" step="0.1" min="60" max="130">
+          <span class="dash-unit">kg</span>
+        </div>
+        <div class="dash-delta" id="delta-peso">Introduce tu peso</div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-label">Cintura (a la altura del ombligo)</div>
+        <div class="dash-input-row">
+          <input class="dash-input" type="number" id="inp-cintura" placeholder="95" step="0.5" min="60" max="130">
+          <span class="dash-unit">cm</span>
+        </div>
+        <div class="dash-delta" id="delta-cintura">Introduce tu cintura</div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-label">Energía media de la semana (1–10)</div>
+        <div class="dash-energy" id="energy-btns">
+          <button class="energy-btn" onclick="selectEnergy(1)">1</button>
+          <button class="energy-btn" onclick="selectEnergy(2)">2</button>
+          <button class="energy-btn" onclick="selectEnergy(3)">3</button>
+          <button class="energy-btn" onclick="selectEnergy(4)">4</button>
+          <button class="energy-btn" onclick="selectEnergy(5)">5</button>
+          <button class="energy-btn" onclick="selectEnergy(6)">6</button>
+          <button class="energy-btn" onclick="selectEnergy(7)">7</button>
+          <button class="energy-btn" onclick="selectEnergy(8)">8</button>
+          <button class="energy-btn" onclick="selectEnergy(9)">9</button>
+          <button class="energy-btn" onclick="selectEnergy(10)">10</button>
+        </div>
+        <div class="dash-delta" id="delta-energia" style="margin-top:8px">Selecciona el nivel medio de energía</div>
+      </div>
+
+      <div class="dash-card">
+        <div class="dash-card-label">Proteína media de la semana (g)</div>
+        <div class="dash-input-row">
+          <input class="dash-input" type="number" id="inp-prot" placeholder="175" step="5" min="0" max="300">
+          <span class="dash-unit">g</span>
+        </div>
+        <div class="dash-prot-bar"><div class="dash-prot-fill" id="prot-bar" style="width:0%"></div></div>
+        <div class="dash-prot-label">
+          <span>0g</span>
+          <span id="prot-pct">— / 175g objetivo</span>
+          <span>175g+</span>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="dash-log-btn" onclick="logEntry()">GUARDAR ENTRADA SEMANAL</button>
+  </div>
+
+  <!-- HISTORIAL -->
+  <div class="block">
+    <div class="section-label">Historial de semanas</div>
+    <div class="dash-history">
+      <div class="dash-history-header">
+        <span>Registros guardados</span>
+        <button class="dash-history-clear" onclick="exportDash()">Exportar CSV</button>
+        <button class="dash-history-clear" onclick="clearDash()">Limpiar todo</button>
+      </div>
+      <div class="dash-table-wrap" id="dash-table-wrap">
+        <div class="dash-empty">Aún no hay registros. Introduce tu primera semana arriba.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÉTRICAS CLAVE -->
+  <div class="block">
+    <div class="section-label">Qué mirar realmente</div>
+    <div class="rules-list">
+      <div class="rule-row">
+        <div class="rule-n">⚖️</div>
+        <div>
+          <div class="rule-title">Peso — la <em>tendencia</em> de 4 semanas</div>
+          <div class="rule-desc">Un domingo puede salir +0,5 kg sin que pase nada (agua, sal, digestión, glucógeno). Lo que importa es si la línea de las últimas 4 entradas baja. Objetivo: -0,3 a -0,5 kg/sem en media.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">📏</div>
+        <div>
+          <div class="rule-title">Cintura — el indicador más fiable</div>
+          <div class="rule-desc">A la altura del ombligo, en ayunas, justo después de pesarte. Si la cintura baja aunque el peso se mantenga, estás recomponiendo. Es la señal real de que pierdes grasa abdominal.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">⚡</div>
+        <div>
+          <div class="rule-title">Energía — alarma temprana</div>
+          <div class="rule-desc">Si la media semanal baja de 6 dos semanas seguidas, hay un problema. Por orden: sueño primero, calorías después, volumen de entrenamiento al final. Si todo está bien y la energía sigue baja → analítica.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">🥩</div>
+        <div>
+          <div class="rule-title">Proteína — adherencia, no perfección</div>
+          <div class="rule-desc">Si llegas a ≥170g en 5 de 7 días, vas perfecto. No hace falta clavar 175g cada día — la media semanal manda. Si la adherencia baja del 70%, revisar planificación de comidas.</div>
+        </div>
+      </div>
+      <div class="rule-row">
+        <div class="rule-n">📷</div>
+        <div>
+          <div class="rule-title">Fotos cada 2 semanas — fuera de aquí</div>
+          <div class="rule-desc">Frente, lateral y espalda. Misma luz, misma ropa, misma hora. Las guardas en una carpeta del móvil. A los 3 meses comparas y entiendes el progreso real mejor que cualquier dato.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert green">
+    <strong>Las primeras 2-3 semanas pueden ser caóticas.</strong> El peso oscila mucho al inicio por cambios en glucógeno, agua y digestión. No interpretes nada antes de la 4ª entrada. La curva real se ve a partir de la semana 4-6.
+  </div>
+
+  <div class="page-footer">
+    <span>Registro · domingo en ayunas</span>
+    <span id="data-stored">Datos almacenados en tu navegador</span>
+  </div>
+</div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════
+// STORAGE HELPERS — localStorage
+// ══════════════════════════════════════════════
+const LS = {
+  get: (k, fb) => { try { const v = localStorage.getItem(k); return v !== null ? JSON.parse(v) : fb; } catch(e) { return fb; } },
+  set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e) {} },
+  del: (k) => { try { localStorage.removeItem(k); } catch(e) {} }
+};
+
+// ─── NAVIGATION ───
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ─── SHOPPING LIST ───
+function toggleItem(el) {
+  el.classList.toggle('checked');
+  saveShop();
+  updateShopCount();
+}
+
+function saveShop() {
+  const checked = [];
+  document.querySelectorAll('.shop-item').forEach((el, i) => {
+    if (el.classList.contains('checked')) checked.push(i);
+  });
+  LS.set('shop_checked', checked);
+}
+
+function loadShop() {
+  const checked = LS.get('shop_checked', []);
+  const items = document.querySelectorAll('.shop-item');
+  checked.forEach(i => { if (items[i]) items[i].classList.add('checked'); });
+  updateShopCount();
+}
+
+function updateShopCount() {
+  const items = document.querySelectorAll('.shop-item');
+  const checked = document.querySelectorAll('.shop-item.checked');
+  const counter = document.getElementById('shop-count');
+  if (counter) counter.textContent = checked.length + ' / ' + items.length + ' items';
+}
+
+// ══════════════════════════════════════════════
+// DASHBOARD / REGISTRO
+// ══════════════════════════════════════════════
+let dashData = [];
+let selectedEnergy = null;
+
+function selectEnergy(val) {
+  selectedEnergy = val;
+  document.querySelectorAll('.energy-btn').forEach((b, i) => {
+    b.classList.toggle('selected', i + 1 === val);
+  });
+  const msgs = ['', 'Muy baja 😴', 'Baja 😴', 'Regular 😐', 'Regular 😐', 'Normal 🙂', 'Normal 🙂', 'Buena 💪', 'Buena 💪', 'Muy buena 🔥', 'Máxima energía 🔥'];
+  document.getElementById('delta-energia').textContent = msgs[val];
+}
+
+function attachDashListeners() {
+  const inpProt = document.getElementById('inp-prot');
+  if (inpProt) {
+    inpProt.addEventListener('input', function() {
+      const v = parseFloat(this.value) || 0;
+      const pct = Math.min((v / 175) * 100, 100);
+      document.getElementById('prot-bar').style.width = pct + '%';
+      document.getElementById('prot-pct').textContent = v + 'g / 175g objetivo';
+    });
+  }
+
+  const inpPeso = document.getElementById('inp-peso');
+  if (inpPeso) {
+    inpPeso.addEventListener('input', function() {
+      const v = parseFloat(this.value);
+      if (!v) return;
+      const last = dashData.filter(d => d.peso).slice(0, 1)[0];
+      if (last) {
+        const diff = (v - last.peso).toFixed(1);
+        const el = document.getElementById('delta-peso');
+        el.textContent = (diff > 0 ? '+' : '') + diff + ' kg vs última entrada';
+        el.className = 'dash-delta ' + (diff <= 0 ? 'good' : 'bad');
+      }
+    });
+  }
+
+  const inpCintura = document.getElementById('inp-cintura');
+  if (inpCintura) {
+    inpCintura.addEventListener('input', function() {
+      const v = parseFloat(this.value);
+      if (!v) return;
+      const last = dashData.filter(d => d.cintura).slice(0, 1)[0];
+      if (last) {
+        const diff = (v - last.cintura).toFixed(1);
+        const el = document.getElementById('delta-cintura');
+        el.textContent = (diff > 0 ? '+' : '') + diff + ' cm vs última entrada';
+        el.className = 'dash-delta ' + (diff <= 0 ? 'good' : 'bad');
+      }
+    });
+  }
+}
+
+function logEntry() {
+  const peso = parseFloat(document.getElementById('inp-peso').value) || null;
+  const cintura = parseFloat(document.getElementById('inp-cintura').value) || null;
+  const prot = parseInt(document.getElementById('inp-prot').value) || null;
+  const energia = selectedEnergy;
+
+  if (!peso && !cintura && !energia && !prot) {
+    alert('Introduce al menos un dato antes de guardar.');
+    return;
+  }
+
+  const now = new Date();
+  const iso = now.toISOString().slice(0,10);
+  const dateStr = now.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: '2-digit' });
+  const dayStr = now.toLocaleDateString('es-ES', { weekday: 'short' });
+
+  dashData.unshift({ iso, date: dateStr, day: dayStr, peso, cintura, energia, prot });
+  LS.set('dash_data_v2', dashData);
+  renderDashTable();
+  renderDashSummary();
+
+  // Reset
+  document.getElementById('inp-peso').value = '';
+  document.getElementById('inp-cintura').value = '';
+  document.getElementById('inp-prot').value = '';
+  document.getElementById('prot-bar').style.width = '0%';
+  document.getElementById('prot-pct').textContent = '— / 175g objetivo';
+  document.getElementById('delta-peso').textContent = 'Guardado ✓';
+  document.getElementById('delta-peso').className = 'dash-delta good';
+  document.getElementById('delta-cintura').textContent = '';
+  document.getElementById('delta-energia').textContent = 'Selecciona el nivel medio de energía';
+  selectedEnergy = null;
+  document.querySelectorAll('.energy-btn').forEach(b => b.classList.remove('selected'));
+}
+
+function renderDashTable() {
+  if (dashData.length === 0) {
+    document.getElementById('dash-table-wrap').innerHTML = '<div class="dash-empty">Aún no hay registros. Introduce tu primera semana arriba.</div>';
+    return;
+  }
+
+  let rows = dashData.map((d, i) => {
+    const prev = dashData[i + 1];
+    let pesoTrend = '';
+    if (d.peso && prev && prev.peso) {
+      const diff = d.peso - prev.peso;
+      if (diff < -0.1) pesoTrend = '<span class="dash-trend trend-down">↓ ' + diff.toFixed(1) + '</span>';
+      else if (diff > 0.1) pesoTrend = '<span class="dash-trend trend-up">↑ +' + diff.toFixed(1) + '</span>';
+      else pesoTrend = '<span class="dash-trend trend-eq">= estable</span>';
+    }
+
+    let cinturaTrend = '';
+    if (d.cintura && prev && prev.cintura) {
+      const diff = d.cintura - prev.cintura;
+      if (diff < -0.1) cinturaTrend = '<span class="dash-trend trend-down">↓ ' + diff.toFixed(1) + '</span>';
+      else if (diff > 0.1) cinturaTrend = '<span class="dash-trend trend-up">↑ +' + diff.toFixed(1) + '</span>';
+    }
+
+    const energyColor = d.energia >= 7 ? 'color:var(--accent3)' : d.energia <= 4 ? 'color:var(--accent)' : 'color:var(--accent2)';
+
+    return '<tr>' +
+      '<td><strong>' + d.date + '</strong> <span style="color:var(--muted);font-size:11px">' + d.day + '</span></td>' +
+      '<td>' + (d.peso ? d.peso + ' kg ' + pesoTrend : '<span style="color:var(--muted)">—</span>') + '</td>' +
+      '<td>' + (d.cintura ? d.cintura + ' cm ' + cinturaTrend : '<span style="color:var(--muted)">—</span>') + '</td>' +
+      '<td>' + (d.energia ? '<span style="font-weight:600;' + energyColor + '">' + d.energia + '/10</span>' : '<span style="color:var(--muted)">—</span>') + '</td>' +
+      '<td>' + (d.prot ? d.prot + 'g' + (d.prot >= 170 ? ' ✓' : '') : '<span style="color:var(--muted)">—</span>') + '</td>' +
+      '</tr>';
+  }).join('');
+
+  document.getElementById('dash-table-wrap').innerHTML =
+    '<table class="dash-log-table">' +
+    '<thead><tr><th>Fecha</th><th>Peso</th><th>Cintura</th><th>Energía</th><th>Proteína</th></tr></thead>' +
+    '<tbody>' + rows + '</tbody>' +
+    '</table>';
+}
+
+function renderDashSummary() {
+  const setText = (id, txt, cls) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = txt;
+    if (cls !== undefined) {
+      el.className = 'week-summary-value ' + cls;
+    }
+  };
+
+  // Total registros
+  setText('sum-total', dashData.length);
+
+  // Peso actual
+  const pesoLast = dashData.find(d => d.peso);
+  if (pesoLast) {
+    setText('sum-peso', pesoLast.peso.toFixed(1) + ' kg');
+    const sub = document.getElementById('sum-peso-sub');
+    if (sub) sub.textContent = 'Última: ' + pesoLast.date;
+  } else {
+    setText('sum-peso', '—');
+  }
+
+  // Δ vs hace 4 semanas
+  const pesoData = dashData.filter(d => d.peso);
+  if (pesoData.length >= 2) {
+    const ref = pesoData[Math.min(pesoData.length - 1, 3)];
+    const diff = pesoData[0].peso - ref.peso;
+    const sign = diff > 0 ? '+' : '';
+    setText('sum-peso-4w', sign + diff.toFixed(1) + ' kg', diff < 0 ? 'green' : (diff > 0 ? 'red' : 'amber'));
+  } else {
+    setText('sum-peso-4w', '—', 'green');
+  }
+
+  // Cintura actual
+  const cinturaLast = dashData.find(d => d.cintura);
+  if (cinturaLast) {
+    setText('sum-cintura', cinturaLast.cintura.toFixed(1) + ' cm');
+    const sub = document.getElementById('sum-cintura-sub');
+    if (sub) {
+      const cinturaData = dashData.filter(d => d.cintura);
+      if (cinturaData.length >= 2) {
+        const ref = cinturaData[Math.min(cinturaData.length - 1, 3)];
+        const diff = cinturaData[0].cintura - ref.cintura;
+        const sign = diff > 0 ? '+' : '';
+        sub.textContent = sign + diff.toFixed(1) + ' cm vs hace ' + Math.min(cinturaData.length - 1, 4) + ' sem';
+      } else {
+        sub.textContent = 'El indicador real';
+      }
+    }
+  } else {
+    setText('sum-cintura', '—', 'amber');
+  }
+
+  // Energía media (últimas 4)
+  const last4 = dashData.slice(0, 4).filter(d => d.energia);
+  if (last4.length > 0) {
+    const avg = last4.reduce((s, d) => s + d.energia, 0) / last4.length;
+    const cls = avg >= 7 ? 'green' : avg >= 6 ? 'amber' : 'red';
+    setText('sum-energia', avg.toFixed(1) + '/10', cls);
+  } else {
+    setText('sum-energia', '—');
+  }
+
+  // Adherencia proteína (% semanas con ≥170g)
+  const protData = dashData.filter(d => d.prot);
+  if (protData.length > 0) {
+    const hits = protData.filter(d => d.prot >= 170).length;
+    const pct = Math.round((hits / protData.length) * 100);
+    const cls = pct >= 70 ? 'green' : pct >= 50 ? 'amber' : 'red';
+    setText('sum-prot', pct + '%', cls);
+  } else {
+    setText('sum-prot', '—', 'green');
+  }
+}
+
+function clearDash() {
+  if (confirm('¿Borrar todos los registros del dashboard? Esta acción no se puede deshacer.')) {
+    dashData = [];
+    LS.del('dash_data_v2');
+    renderDashTable();
+    renderDashSummary();
+  }
+}
+
+function exportDash() {
+  if (dashData.length === 0) {
+    alert('No hay datos para exportar todavía.');
+    return;
+  }
+  const header = 'fecha,dia,peso_kg,cintura_cm,energia,proteina_g\n';
+  const rows = [...dashData].reverse().map(d =>
+    [d.iso || d.date, d.day, d.peso || '', d.cintura || '', d.energia || '', d.prot || ''].join(',')
+  ).join('\n');
+  const csv = header + rows;
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'registro-daniel-' + new Date().toISOString().slice(0,10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ══════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  loadShop();
+  dashData = LS.get('dash_data_v2', []);
+  renderDashTable();
+  renderDashSummary();
+  attachDashListeners();
+});
+</script>
+
+</body>
+</html>
